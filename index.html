@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETA cuadros</title>
+<meta name="claude:search" content="Página de enlaces de una marca de cuadros pintados a mano, con cuatro botones: ver el catálogo de obras, escribir por WhatsApp, ir a Instagram y a Mercado Libre. El catálogo se abre dentro de la página, con fotos, medidas, precios y botón de consulta por cada obra, y un botón para volver al menú. Fondo chocolate y crema, con un sonido suave de click al tocar los botones. Similar a una página tipo link in bio o Linktree.">
+<style>
+@font-face{font-family:Principal;src:url(BricolageVar.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Etiquetas;src:url(Poppins600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--crema:#E9DFD0;--marron:#514438;--choco:#3B2A20;--leche:#6B4A36;--taupe:#9A8A78;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--choco);color:var(--crema);font:16px/1.55 Principal,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Principal;font-weight:500;font-stretch:91%;font-variation-settings:"opsz" 96;letter-spacing:-.03em;line-height:1.05;margin:0}
+.lbl{font-family:Etiquetas;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+button{font:inherit;color:inherit}
+.view{min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+
+/* ---------- menú ---------- */
+#menu{display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));text-align:center}
+#menu .logo{width:min(150px,38vw);margin-top:18px}
+#menu .tag{margin-top:14px;opacity:.75}
+.wall{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,22px);margin:clamp(28px,6vh,48px) 0 clamp(26px,5vh,40px);width:100%;max-width:520px}
+.wall img{display:block;box-shadow:6px 10px 22px rgba(0,0,0,.45);height:auto}
+.wall .a{width:26%}.wall .b{width:34%}.wall .c{width:28%}
+.btns{display:grid;gap:14px;width:100%;max-width:420px}
+.btn{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(233,223,208,.6);background:transparent;text-decoration:none;font-family:Principal;font-weight:500;font-size:19px;color:var(--crema);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:rgba(233,223,208,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.back:focus-visible,.wa:focus-visible{outline:3px solid var(--taupe);outline-offset:3px}
+.btn svg{width:28px;height:28px;flex:none}
+.btn span{flex:1;text-align:left}
+.btn .arr{flex:none;min-width:52px;text-align:right;font-size:19px;opacity:.8}
+.btn.off{opacity:.55;cursor:default}
+.foot{margin-top:auto;padding-top:40px;display:grid;gap:8px;justify-items:center}
+.foot .lbl{font-size:12px;opacity:.7}
+.foot a{text-decoration:none}
+
+
+/* ---------- catálogo ---------- */
+#catalogo{background:var(--crema);color:var(--marron)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 12px;background:rgba(233,223,208,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(81,68,56,.18)}
+.back{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--marron);color:var(--crema);font-family:Principal;font-weight:500;font-size:16px;cursor:pointer}
+.back svg{width:18px;height:18px}
+.top img{height:20px;margin-left:auto}
+.hero{background:var(--choco);color:var(--crema);text-align:center;padding:56px 20px 60px}
+.hero img{width:110px}
+.hero .lbl{display:block;margin-top:22px;opacity:.8}
+.hero h1{font-size:clamp(36px,8vw,52px);margin-top:14px}
+.hero p{margin:16px auto 0;max-width:34ch;opacity:.85}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec{padding:52px 0 8px}
+.sec>h2{font-size:clamp(30px,6vw,42px)}
+.sec>p{margin:8px 0 0;color:var(--leche)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px;margin-top:28px}
+.card{display:flex;flex-direction:column;background:#efe7db;border-radius:6px;overflow:hidden}
+.pic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:24px;background:#e3d8c7}
+.pic img{max-width:100%;max-height:100%;box-shadow:5px 9px 18px rgba(59,42,32,.28);display:block}
+.badge{position:absolute;top:14px;right:14px;width:74px;height:74px;border-radius:50%;background:var(--choco);color:var(--crema);display:grid;place-items:center;transform:rotate(-8deg);font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.badge::after{content:"";position:absolute;inset:5px;border:1px solid rgba(233,223,208,.6);border-radius:50%}
+.info{display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;flex:1}
+.head{padding:22px 22px 16px}
+.head .lbl{display:block;font-size:11px;color:var(--taupe)}
+.head h3{font-size:30px;margin-top:6px}
+.meta{display:flex;gap:22px}
+.meta div{display:grid;gap:2px}
+.meta small{font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.meta b{font-weight:500;font-size:19px;letter-spacing:-.01em}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:auto;border-radius:999px;background:var(--marron);color:var(--crema);text-decoration:none;font-weight:500;font-size:16px}
+.wa svg{width:21px;height:21px}
+.wa:hover{background:var(--choco)}
+.promo{margin-top:64px;background:var(--marron);color:var(--crema);padding:52px 20px 60px}
+.promo h2{font-size:clamp(32px,7vw,46px)}
+.promo>.wrap>p{max-width:52ch;opacity:.9}
+.pbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px;max-width:640px}
+.pbox div{border:1px solid rgba(233,223,208,.5);border-radius:10px;padding:18px 20px}
+.pbox .lbl{font-size:11px;opacity:.8}
+.pbox b{display:block;font-weight:500;font-size:34px;letter-spacing:-.03em;margin-top:4px}
+.pbox span{font-size:14px;opacity:.85}
+.note{margin:14px 0 0;font-size:15px;opacity:.9}
+.promo .wa{display:inline-flex;margin-top:28px;padding:0 28px;background:var(--crema);color:var(--choco);min-height:56px;font-size:17px}
+.fine{margin-top:18px;font-size:13px;opacity:.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:420px){.top img{display:none}}
+</style>
+</head>
+<body>
+
+<main id="menu" class="view">
+  <img class="logo" src="logo_crema.png" alt="VETA">
+  <div class="lbl tag">Cuadros pintados a mano</div>
+  <div class="wall" aria-hidden="true">
+    <img class="a" src="obras/velo.jpg" alt="">
+    <img class="b" src="obras/paseo.jpg" alt="">
+    <img class="c" src="obras/ensueno.jpg" alt="">
+  </div>
+  <nav class="btns">
+    <a class="btn" href="#catalogo" id="go-cat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E9DFD0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></svg>
+      <span>Ver catálogo</span><span class="arr">→</span>
+    </a>
+    <a class="btn" id="go-wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20la%20p%C3%A1gina%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" style="color:#25D366"><use href="#wa"/></svg>
+      <span>WhatsApp</span><span class="arr">↗</span>
+    </a>
+    <a class="btn" id="go-ig" href="https://www.instagram.com/veta.cuadros/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><path fill="url(#igg)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+      <span>Instagram</span><span class="arr">↗</span>
+    </a>
+    <a class="btn" id="go-ml" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFE600" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+      <span>Mercado Libre</span><span class="arr">↗</span>
+    </a>
+  </nav>
+  <div class="foot">
+    <div class="lbl">Arte para transformar espacios</div>
+  </div>
+</main>
+
+<div id="catalogo" class="view" hidden>
+  <header class="top">
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver al menú</button>
+    <img src="wm_marron.png" alt="VETA">
+  </header>
+  <section class="hero">
+    <img src="logo_crema.png" alt="VETA">
+    <span class="lbl">Catálogo de obras</span>
+    <h1>Obras originales,<br>pintadas a mano</h1>
+    <p>Tocá «Consultar por WhatsApp» en cada obra para escribirnos.</p>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <h2>Disponibles</h2>
+      <p>Medidas en centímetros, ancho × alto.</p>
+      <div class="grid" id="venta"></div>
+    </section>
+    <section class="sec">
+      <h2>Vendidas</h2>
+      <p>Podemos pintarte una similar, a la medida de tu espacio.</p>
+      <div class="grid" id="vendidas"></div>
+    </section>
+  </div>
+  <section class="promo">
+    <div class="wrap">
+      <h2>¿Te gustó alguna obra?</h2>
+      <p>Escribinos y te contamos todo: disponibilidad, envíos y formas de pago. También hacemos obras a medida, pensadas para tu espacio.</p>
+      <div class="pbox">
+        <div><span class="lbl">Pago en efectivo</span><b>10 % off</b><span>en todas las obras</span></div>
+        <div><span class="lbl">Llevando 2 obras</span><b>30 % off</b><span>en la de menor valor</span></div>
+      </div>
+      <p class="note">Promociones no acumulables. Llevando 2 obras se aplica solo el 30 % off.</p>
+      <a class="wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escribinos por WhatsApp →</a>
+      <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
+    </div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+<script>
+{
+const ML_URL = 'https://www.mercadolibre.com.ar/perfil/CHRISTIANSANTAMARINA';   // link de Mercado Libre
+const TEL = '5491168759040';
+const obras = [
+  ['gigante','Gigante Sereno',80,90,320000],['reflejos','Reflejos',120,60,345000],['amazona','La Amazona',80,90,320000],
+  ['estallido','Estallido',80,40,220000],['ensueno','Ensueño',60,80,265000],['velo','Velo de Oro',60,80,265000],
+  ['vuelo','Vuelo Costero',150,50,370000],['ciudad','Ciudad Gris',80,40,220000],['paseo','Compañía',70,100,320000],
+  ['bosque','Bosque de Ámbar',180,80,0],['dunas','Entre Dunas',150,50,0],['almas','Siete Almas',90,50,0],
+  ['abedules','Abedules',50,70,0],['calma','Hoja y Piel',45,50,0],['rojo','Ciudad Carmesí',120,40,0],['pao','Óxido',60,50,0]
+];
+const ars = n => '$ ' + n.toLocaleString('es-AR');
+const wa = t => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t);
+const icon = '<svg viewBox="0 0 24 24"><use href="#wa"/></svg>';
+const card = ([f,n,w,h,p]) => {
+  const sold = !p;
+  const msg = sold ? `Hola! Vi la obra "${n}" en el catálogo. Ya está vendida, ¿podrían hacerme una similar a medida?`
+                   : `Hola! Me interesa la obra "${n}" (${w} × ${h} cm). ¿Está disponible?`;
+  return `<article class="card">
+    <div class="head"><span class="lbl">${sold ? 'Obra vendida' : 'Obra original'}</span><h3>${n}</h3></div>
+    <div class="pic"><img src="obras/${f}.jpg" alt="${n}" loading="lazy">${sold ? '<div class="badge">Vendido</div>' : ''}</div>
+    <div class="info">
+      <div class="meta"><div><small>Medidas</small><b>${w} × ${h} cm</b></div><div><small>${sold ? 'Estado' : 'Precio'}</small><b>${sold ? 'Vendida' : ars(p)}</b></div></div>
+      <a class="wa" href="${wa(msg)}" target="_blank" rel="noopener">${icon}${sold ? 'Encargá una similar' : 'Consultar por WhatsApp'}</a>
+    </div></article>`;
+};
+document.getElementById('venta').innerHTML = obras.filter(o => o[4]).map(card).join('');
+document.getElementById('vendidas').innerHTML = obras.filter(o => !o[4]).map(card).join('');
+
+const ml = document.getElementById('go-ml');
+if (ML_URL) ml.href = ML_URL;
+else { ml.classList.add('off'); ml.removeAttribute('target'); ml.querySelector('.arr').textContent = 'Pronto';
+       ml.addEventListener('click', e => e.preventDefault()); }
+
+/* vistas */
+const menu = document.getElementById('menu'), cat = document.getElementById('catalogo');
+const show = () => {
+  const c = location.hash === '#catalogo';
+  menu.hidden = c; cat.hidden = !c; document.body.classList.toggle('cat', c);
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', show); show();
+document.getElementById('back').addEventListener('click', () => {
+  history.replaceState(null, '', location.pathname + location.search); show();
+});
+
+/* sonido de click: solo al tocar, no al deslizar */
+let ctx;
+const tick = () => {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.05);
+    f.type = 'lowpass'; f.frequency.value = 3000;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.08);
+  } catch (e) {}
+};
+document.addEventListener('click', e => { if (e.target.closest('a,button') && !e.target.closest('.off')) tick(); });
+}
+</script>
+</body>
+</html>
