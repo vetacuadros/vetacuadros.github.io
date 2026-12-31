@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VETA cuadros</title>
-<meta name="claude:search" content="Página de enlaces de una marca de cuadros pintados a mano, con cuatro botones: ver el catálogo de obras, escribir por WhatsApp, ir a Instagram y a Mercado Libre. El catálogo se abre dentro de la página, con fotos, medidas, precios y botón de consulta por cada obra, carrito para sumar varias obras con el descuento aplicado y envío del pedido por WhatsApp, y un botón para volver al menú. Fondo chocolate y crema. Similar a una página tipo link in bio o Linktree.">
+<meta name="claude:search" content="Página de enlaces de una marca de cuadros pintados a mano, con botones para ver el catálogo de obras, obras personalizadas (paso a paso, condiciones y formulario de pedido), escribir por WhatsApp, ir a Instagram y a Mercado Libre. El catálogo se abre dentro de la página, con fotos, medidas, precios y botón de consulta por cada obra, carrito para sumar varias obras con el descuento aplicado y envío del pedido por WhatsApp, y un botón para volver al menú. Fondo chocolate y crema. Similar a una página tipo link in bio o Linktree.">
 <style>
 @font-face{font-family:Principal;src:url(BricolageVar.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:Etiquetas;src:url(Poppins600.woff2) format("woff2");font-weight:600 700;font-display:swap}
@@ -53,8 +53,8 @@ button{font:inherit;color:inherit}
 .tick{overflow:hidden;border-bottom:1px solid rgba(81,68,56,.2);background:#efe7db;color:var(--marron)}
 .tick-in{display:flex;width:max-content;animation:tick 40s linear infinite}
 .tick-in>div{display:flex;align-items:center;flex:none}
-.tick span{padding:16px 0;white-space:nowrap;font-family:Etiquetas;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.tick b{font-family:Principal;font-weight:500;font-size:19px;letter-spacing:-.01em;text-transform:none;margin-right:6px}
+.tick span{padding:16px 0;white-space:nowrap;font-family:Principal;font-weight:500;font-size:19px;letter-spacing:-.01em}
+.tick b{font-weight:500}
 .tick i{width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--taupe);flex:none}
 .tick.dk{margin-top:56px;background:var(--marron);color:var(--crema);border:0}
 .tick.dk i{background:rgba(233,223,208,.55)}
@@ -130,6 +130,35 @@ body.cat #catalogo{padding-bottom:96px}
 .promo>.wrap>p{max-width:52ch;opacity:.9}
 .promo .wa{display:inline-flex;margin-top:28px;padding:0 24px;white-space:nowrap;background:var(--crema);color:var(--choco);min-height:56px;font-size:17px}
 .fine{margin-top:18px;font-size:13px;opacity:.7}
+/* ---------- obras personalizadas ---------- */
+#personalizadas{background:var(--crema);color:var(--marron)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;max-width:720px}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid rgba(81,68,56,.2)}
+.steps li:last-child{border-bottom:1px solid rgba(81,68,56,.2)}
+.steps .num{font-family:Principal;font-weight:500;font-size:30px;letter-spacing:-.03em;color:var(--taupe);line-height:1}
+.steps h3{font-size:24px}
+.steps p{margin:8px 0 0;color:var(--leche)}
+.conds li{grid-template-columns:44px 1fr;padding:18px 0}
+.conds .num{font-family:Etiquetas;font-weight:600;font-size:13px;letter-spacing:.12em;padding-top:5px}
+.conds p{margin:0;font-size:19px;color:var(--marron);line-height:1.4}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:26px}
+.opts div{background:#efe7db;border-radius:10px;padding:18px 20px}
+.opts .lbl{font-size:11px;color:var(--taupe)}
+.opts p{margin:6px 0 0;font-size:17px}
+.ej{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;margin-top:26px}
+.ej img{width:100%;height:auto;display:block;box-shadow:4px 7px 14px rgba(59,42,32,.25)}
+@media (max-width:600px){.ej{grid-template-columns:1fr 1fr}}
+.more{margin:22px 0 0}
+.more a{font-weight:500;text-underline-offset:4px}
+.more.dk a{color:var(--marron)}
+.fper{display:grid;gap:4px;margin-top:20px;max-width:560px}
+.pedido .fld span{color:var(--crema);opacity:.85}
+.pedido .fld input,.pedido textarea{border-color:rgba(233,223,208,.35)}
+.fld textarea{width:100%;padding:14px 16px;border:1.5px solid rgba(81,68,56,.3);border-radius:12px;background:#f4eee5;color:var(--marron);font:inherit;font-size:17px;resize:vertical}
+.fld textarea:focus{outline:none;border-color:var(--marron)}
+.fld input::placeholder,.fld textarea::placeholder{color:#a3968a}
+.pedido .err{color:#f0c0b4}
+.pedido .wa{margin-top:18px;justify-self:start}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:420px){.top img{display:none}}
 </style>
@@ -148,6 +177,10 @@ body.cat #catalogo{padding-bottom:96px}
     <a class="btn" href="#catalogo" id="go-cat">
       <svg viewBox="0 0 24 24" fill="none" stroke="#E9DFD0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></svg>
       <span>Ver catálogo</span><span class="arr">→</span>
+    </a>
+    <a class="btn" href="#personalizadas" id="go-per">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E9DFD0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 2.5l3 3-9.2 9.2-3-3z"/><path d="M9.3 11.7c-2.4-.3-4.3 1.4-4.3 3.8 0 1.6-.9 2.9-2.5 3.5 1.2 1.3 3 2 4.9 2 3.1 0 5.2-2.3 4.9-6.3"/></svg>
+      <span>Obras personalizadas</span><span class="arr">→</span>
     </a>
     <a class="btn" id="go-wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20la%20p%C3%A1gina%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" style="color:#25D366"><use href="#wa"/></svg>
@@ -169,7 +202,7 @@ body.cat #catalogo{padding-bottom:96px}
 
 <div id="catalogo" class="view" hidden>
   <header class="top">
-    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver al menú</button>
+    <button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver al menú</button>
     <img src="wm_marron.png" alt="VETA">
   </header>
   <section class="hero">
@@ -196,11 +229,75 @@ body.cat #catalogo{padding-bottom:96px}
     <div class="wrap">
       <h2>¿Te gustó alguna obra?</h2>
       <p>Escribinos y te contamos todo: envíos y formas de pago. También hacemos obras a medida, pensadas para tu espacio.</p>
+      <p class="more"><a href="#personalizadas">Conocé cómo pedir una obra personalizada →</a></p>
       <a class="wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escribinos por WhatsApp →</a>
       <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
     </div>
   </section>
   <div class="tick" data-tick></div>
+</div>
+
+<div id="personalizadas" class="view" hidden>
+  <header class="top">
+    <button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver al menú</button>
+    <img src="wm_marron.png" alt="VETA">
+  </header>
+  <section class="hero">
+    <img src="logo_crema.png" alt="VETA">
+    <h1>Obras<br>personalizadas</h1>
+    <p>Creamos cuadros a pedido, adaptados a tu gusto y al espacio donde quieras colocarlos.</p>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <h2>Cómo funciona</h2>
+      <ol class="steps">
+        <li><span class="num">01</span><div><h3>Contanos sobre tu espacio</h3><p>Mandanos una foto del lugar donde va a ir la obra y la medida aproximada de la pared o del cuadro que imaginás.</p></div></li>
+        <li><span class="num">02</span><div><h3>Compartí tus referencias</h3><p>Obras, colores, estilos o imágenes que te gusten. También podés elegir una obra de nuestro catálogo como punto de partida.</p></div></li>
+        <li><span class="num">03</span><div><h3>Te armamos una propuesta</h3><p>Coordinamos la medida según tu ambiente y tus preferencias, la paleta de colores y el estilo. Te pasamos el presupuesto y acordamos el tiempo de elaboración.</p></div></li>
+        <li><span class="num">04</span><div><h3>Confirmás y pintamos</h3><p>Con la seña del 50 % confirmamos el pedido y empezamos a pintar tu obra. Te mandamos fotos del avance.</p></div></li>
+        <li><span class="num">05</span><div><h3>Entrega</h3><p>Coordinamos la entrega o el envío de tu obra terminada.</p></div></li>
+      </ol>
+    </section>
+    <section class="sec">
+      <h2>Condiciones</h2>
+      <ol class="steps conds">
+        <li><span class="num">01</span><div><p>Se abona una seña del 50 % para confirmar el pedido y comenzar la obra.</p></div></li>
+        <li><span class="num">02</span><div><p>Las medidas se coordinan según tu ambiente y tus preferencias.</p></div></li>
+        <li><span class="num">03</span><div><p>El tiempo de elaboración se acuerda al momento del pedido.</p></div></li>
+      </ol>
+    </section>
+    <section class="sec">
+      <h2>Qué podés elegir</h2>
+      <div class="opts">
+        <div><span class="lbl">Medida</span><p>La que necesite tu espacio, en ancho × alto.</p></div>
+        <div><span class="lbl">Colores</span><p>Una paleta que combine con tu ambiente.</p></div>
+        <div><span class="lbl">Estilo</span><p>Abstracto, figurativo o paisaje.</p></div>
+        <div><span class="lbl">Terminación</span><p>Con o sin detalles en hoja de oro.</p></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Algunas obras que pintamos</h2>
+      <div class="ej">
+        <img src="obras/velo.jpg" alt="Velo de Oro" loading="lazy"><img src="obras/vuelo.jpg" alt="Vuelo Costero" loading="lazy"><img src="obras/bosque.jpg" alt="Bosque de Ámbar" loading="lazy"><img src="obras/amazona.jpg" alt="La Amazona" loading="lazy">
+      </div>
+      <p class="more dk"><a href="#catalogo">Ver el catálogo completo →</a></p>
+    </section>
+  </div>
+  <section class="promo pedido">
+    <div class="wrap">
+      <h2>Pedí tu obra</h2>
+      <p>Completá estos datos y se abre WhatsApp con tu pedido. En el chat podés mandarnos las fotos de tu espacio y tus referencias.</p>
+      <form id="form-per" class="fper" novalidate>
+        <label class="fld"><span>Nombre y apellido</span><input id="p-nom" autocomplete="name" required></label>
+        <label class="fld"><span>Edad</span><input id="p-edad" type="number" inputmode="numeric" min="1" max="120" required></label>
+        <label class="fld"><span>¿Dónde va la obra?</span><input id="p-lugar" placeholder="Living, dormitorio, oficina…"></label>
+        <label class="fld"><span>Medida aproximada (ancho × alto)</span><input id="p-med" placeholder="Por ejemplo, 100 × 70 cm. Si no sabés, dejalo vacío."></label>
+        <label class="fld"><span>Colores o estilo que te gustan</span><textarea id="p-gusto" rows="3" placeholder="Tonos tierra, abstracto, parecida a Velo de Oro…"></textarea></label>
+        <p class="err" id="p-err" hidden></p>
+        <button class="wa" type="submit"><svg class="ic" viewBox="0 0 24 24"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
+      </form>
+    </div>
+  </section>
 </div>
 
 <button class="bar" id="bar" type="button" hidden><span class="n" id="bar-n">0</span><span id="bar-l">Ver carrito</span><span class="t" id="bar-t"></span></button>
@@ -355,16 +452,41 @@ else { ml.classList.add('off'); ml.removeAttribute('target'); ml.querySelector('
        ml.addEventListener('click', e => e.preventDefault()); }
 
 /* vistas */
-const menu = document.getElementById('menu'), cat = document.getElementById('catalogo');
+const vistas = { '#catalogo': $('catalogo'), '#personalizadas': $('personalizadas') };
 const show = () => {
-  const c = location.hash === '#catalogo';
-  menu.hidden = c; cat.hidden = !c; document.body.classList.toggle('cat', c);
-  if (!c) closeCart(); render();
+  const actual = vistas[location.hash] || null;
+  $('menu').hidden = !!actual;
+  Object.values(vistas).forEach(v => v.hidden = v !== actual);
+  document.body.classList.toggle('cat', location.hash === '#catalogo');
+  if (location.hash !== '#catalogo') closeCart();
+  render();
   window.scrollTo(0, 0);
 };
 addEventListener('hashchange', show); show();
-document.getElementById('back').addEventListener('click', () => {
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => {
   history.replaceState(null, '', location.pathname + location.search); show();
+}));
+
+/* pedido de obra personalizada */
+$('form-per').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim().replace(/\s+/g, ' ');
+  const nom = v('p-nom'), edad = v('p-edad'), n = Number(edad);
+  const malNom = nom.length < 3, malEdad = !edad || !Number.isInteger(n) || n < 1 || n > 120;
+  $('p-nom').setAttribute('aria-invalid', malNom); $('p-edad').setAttribute('aria-invalid', malEdad);
+  if (malNom || malEdad) {
+    $('p-err').textContent = malNom ? 'Escribí tu nombre y apellido.' : 'Escribí tu edad en números.';
+    $('p-err').hidden = false; (malNom ? $('p-nom') : $('p-edad')).focus(); return;
+  }
+  $('p-err').hidden = true;
+  const msg = ['Hola! Quiero pedir una obra personalizada.', '',
+    `Nombre y apellido: ${nom}`, `Edad: ${n}`,
+    `Lugar: ${v('p-lugar') || 'a definir'}`,
+    `Medida aproximada: ${v('p-med') || 'a definir'}`,
+    `Colores o estilo: ${v('p-gusto') || 'a definir'}`, '',
+    'Les mando fotos de mi espacio y mis referencias.'].join('\n');
+  const url = wa(msg), w = window.open(url, '_blank');
+  if (w) w.opener = null; else location.href = url;
 });
 
 }
