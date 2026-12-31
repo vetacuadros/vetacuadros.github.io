@@ -128,7 +128,7 @@ body.cat #catalogo{padding-bottom:96px}
 .promo{margin-top:64px;background:var(--marron);color:var(--crema);padding:52px 20px 60px}
 .promo h2{font-size:clamp(32px,7vw,46px)}
 .promo>.wrap>p{max-width:52ch;opacity:.9}
-.promo .wa{display:inline-flex;margin-top:28px;padding:0 28px;background:var(--crema);color:var(--choco);min-height:56px;font-size:17px}
+.promo .wa{display:inline-flex;margin-top:28px;padding:0 24px;white-space:nowrap;background:var(--crema);color:var(--choco);min-height:56px;font-size:17px}
 .fine{margin-top:18px;font-size:13px;opacity:.7}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:420px){.top img{display:none}}
@@ -200,6 +200,7 @@ body.cat #catalogo{padding-bottom:96px}
       <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
     </div>
   </section>
+  <div class="tick" data-tick></div>
 </div>
 
 <button class="bar" id="bar" type="button" hidden><span class="n" id="bar-n">0</span><span id="bar-l">Ver carrito</span><span class="t" id="bar-t"></span></button>
