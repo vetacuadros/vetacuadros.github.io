@@ -163,7 +163,7 @@ body.cat #catalogo{padding-bottom:96px}
 .ej{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;margin-top:26px}
 .ej img{width:100%;height:auto;display:block;box-shadow:4px 7px 14px rgba(59,42,32,.25)}
 @media (max-width:600px){.ej{grid-template-columns:1fr 1fr}}
-.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px;max-width:860px}
+.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:26px;max-width:1000px}
 .env div{background:#efe7db;border-radius:10px;padding:20px 22px}
 .env .lbl{font-size:11px;color:var(--taupe)}
 .env b{display:block;margin-top:6px;font-weight:500;font-size:22px;letter-spacing:-.01em;line-height:1.2}
@@ -253,14 +253,15 @@ body.cat #catalogo{padding-bottom:96px}
     <section class="sec" id="envios">
       <h2>Envíos</h2>
       <div class="env">
-        <div><span class="lbl">Sin cargo</span><b>Envío gratis en zona oeste</b><p>Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela. Lo llevamos nosotros, sin costo para vos.</p></div>
-        <div><span class="lbl">Resto del país</span><b>A cargo del comprador</b><p>Enviamos por correo, empresa de transporte o flete, según el tamaño de la obra y el destino.</p></div>
+        <div><span class="lbl">Zona oeste</span><b>Envío gratis, lo llevamos nosotros</b><p>Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela.</p></div>
+        <div><span class="lbl">CABA, AMBA y resto del país</span><b>Envío gratis por correo</b><p>Despachamos tu obra por correo sin costo para vos.</p></div>
+        <div><span class="lbl">Obras de gran tamaño</span><b>Flete o transporte, a cargo del comprador</b><p>Si por su medida la obra no puede viajar por correo, la enviamos por flete o empresa de transporte. Ese envío lo abona el comprador y te lo cotizamos antes de confirmar.</p></div>
       </div>
       <h3 class="envh">Cómo coordinamos el envío</h3>
       <ol class="steps envs">
         <li><span class="num">01</span><div><p>Hacés tu pedido con tu localidad, provincia y código postal.</p></div></li>
-        <li><span class="num">02</span><div><p>Cotizamos el envío según la medida de la obra y el destino.</p></div></li>
-        <li><span class="num">03</span><div><p>Te pasamos toda la información: el costo, el medio de envío (correo, transporte o flete) y los tiempos.</p></div></li>
+        <li><span class="num">02</span><div><p>Según la medida de la obra y el destino, te confirmamos cómo viaja: entrega nuestra, correo o flete.</p></div></li>
+        <li><span class="num">03</span><div><p>Si hace falta flete, te pasamos toda la información: el costo, la empresa y los tiempos.</p></div></li>
         <li><span class="num">04</span><div><p>Confirmás y despachamos tu obra embalada y protegida.</p></div></li>
       </ol>
       <p class="envn">No hacemos retiros en persona.</p>
@@ -296,7 +297,7 @@ body.cat #catalogo{padding-bottom:96px}
         <li><span class="num">02</span><div><h3>Compartí tus referencias</h3><p>Obras, colores, estilos o imágenes que te gusten. También podés elegir una obra de nuestro catálogo como punto de partida.</p></div></li>
         <li><span class="num">03</span><div><h3>Te armamos una propuesta</h3><p>Coordinamos la medida según tu ambiente y tus preferencias, la paleta de colores y el estilo. Te pasamos el presupuesto y acordamos el tiempo de elaboración.</p></div></li>
         <li><span class="num">04</span><div><h3>Confirmás y pintamos</h3><p>Con la seña del 50 % confirmamos el pedido y empezamos a pintar tu obra. Te mandamos fotos del avance.</p></div></li>
-        <li><span class="num">05</span><div><h3>Entrega</h3><p>Coordinamos el envío de tu obra terminada: sin cargo en zona oeste y, al resto del país, a cargo del comprador por correo, transporte o flete.</p></div></li>
+        <li><span class="num">05</span><div><h3>Entrega</h3><p>Coordinamos el envío de tu obra terminada: gratis en zona oeste y por correo al resto del país. Si por su medida necesita flete, ese envío lo abona el comprador.</p></div></li>
       </ol>
     </section>
     <section class="sec">
@@ -357,7 +358,7 @@ body.cat #catalogo{padding-bottom:96px}
         <label class="fld cp"><span>Código postal</span><input id="cp" autocomplete="postal-code" inputmode="text" maxlength="8" placeholder="1704" required></label></div>
         <p class="err" id="err" hidden></p></div>
       <div class="sum" id="sum"></div>
-      <p class="note2">Envío gratis en Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela. Al resto del país, el envío es a cargo del comprador: lo cotizamos según la obra y el destino, y te pasamos toda la información antes de confirmar.</p>
+      <p class="note2">Envío gratis: en zona oeste lo llevamos nosotros y al resto del país va por correo. Si por su medida la obra no puede viajar por correo, se envía por flete o transporte a cargo del comprador, con costo a cotizar antes de confirmar.</p>
       <p class="note2">Promociones no acumulables: llevando 2 obras o más se aplica el 30 % off en la de menor valor; el 10 % off en efectivo es para una sola obra.</p>
       <button class="wa send" type="submit"><svg class="ic" viewBox="0 0 24 24"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
       <p class="note2">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
@@ -422,7 +423,7 @@ const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 const envio = () => {
   const l = norm($('loc').value.trim()), pr = $('prov').value;
   if (!l || !pr) return { txt: 'Según tu localidad', msg: '' };
-  return pr === 'Buenos Aires' && ZONA.some(z => l.includes(z)) ? { txt: 'Sin cargo', msg: 'sin cargo (zona de envío propio)' } : { txt: 'A cotizar (a cargo del comprador)', msg: 'a cotizar, a cargo del comprador' };
+  return pr === 'Buenos Aires' && ZONA.some(z => l.includes(z)) ? { txt: 'Gratis, lo llevamos nosotros', msg: 'gratis, lo llevan ustedes (zona oeste)' } : { txt: 'Gratis por correo', msg: 'gratis por correo (si la obra no puede viajar por correo, flete a cargo del comprador)' };
 };
 const CP_OK = c => /^\d{4}$/.test(c) || /^[A-Za-z]\d{4}[A-Za-z]{3}$/.test(c);   // 1704 o C1425ABC
 
