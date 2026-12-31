@@ -56,6 +56,9 @@ button{font:inherit;color:inherit}
 .tick span{padding:16px 0;white-space:nowrap;font-family:Etiquetas;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .tick b{font-family:Principal;font-weight:500;font-size:19px;letter-spacing:-.01em;text-transform:none;margin-right:6px}
 .tick i{width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--taupe);flex:none}
+.tick.dk{margin-top:56px;background:var(--marron);color:var(--crema);border:0}
+.tick.dk i{background:rgba(233,223,208,.55)}
+.grid .tick{grid-column:1/-1;margin:0 -20px;border-top:1px solid rgba(81,68,56,.2)}
 @keyframes tick{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .hero p{margin:16px auto 0;max-width:34ch;opacity:.85}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -173,15 +176,16 @@ body.cat #catalogo{padding-bottom:96px}
     <img src="logo_crema.png" alt="VETA">
     <h1>Obras originales,<br>pintadas a mano</h1>
   </section>
-  <div class="tick" aria-label="Promociones: 30 % off llevando 2 obras, en la de menor valor. 10 % off pagando en efectivo. Promociones no acumulables.">
-    <div class="tick-in" aria-hidden="true"><div><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i></div><div><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i></div></div>
-  </div>
+  <div class="tick" data-tick></div>
   <div class="wrap">
     <section class="sec">
       <h2>Disponibles</h2>
       <p>Medidas en centímetros, ancho × alto.</p>
       <div class="grid" id="venta"></div>
     </section>
+  </div>
+  <div class="tick dk" data-tick></div>
+  <div class="wrap">
     <section class="sec">
       <h2>Vendidas</h2>
       <p>Estas obras ya tienen dueño. Podemos pintarte una similar, a la medida de tu espacio.</p>
@@ -255,6 +259,17 @@ const card = ([f,n,w,h,p]) => {
 };
 document.getElementById('venta').innerHTML = obras.filter(o => o[4]).map(card).join('');
 document.getElementById('vendidas').innerHTML = obras.filter(o => !o[4]).map(card).join('');
+
+/* barras de promociones que se desplazan */
+const grp = '<span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i>';
+const tickHTML = `<div class="tick-in" aria-hidden="true"><div>${grp.repeat(2)}</div><div>${grp.repeat(2)}</div></div>`;
+const venta = document.getElementById('venta'), mid = venta.children[6];   // después de 6 obras: filas completas con 1, 2 o 3 columnas
+if (mid) { const t = document.createElement('div'); t.className = 'tick'; t.dataset.tick = ''; venta.insertBefore(t, mid); }
+document.querySelectorAll('[data-tick]').forEach((t, i) => {
+  t.innerHTML = tickHTML;
+  if (i) t.setAttribute('aria-hidden', 'true');
+  else t.setAttribute('aria-label', 'Promociones: 30 % off llevando 2 obras, en la de menor valor. 10 % off pagando en efectivo. Promociones no acumulables.');
+});
 
 /* ---------- carrito (cada obra es única: se agrega una sola vez) ---------- */
 const disp = new Map(obras.filter(o => o[4]).map(o => [o[0], o]));
