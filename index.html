@@ -131,7 +131,11 @@ body.cat #catalogo{padding-bottom:96px}
 .fld{display:grid;gap:6px;margin-top:12px}
 .fld span{font-size:14px;color:var(--leche)}
 .fld input{width:100%;height:52px;padding:0 16px;border:1.5px solid rgba(81,68,56,.3);border-radius:12px;background:#f4eee5;color:var(--marron);font:inherit;font-size:17px}
-.fld input:focus{outline:none;border-color:var(--marron)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--marron)}
+.fld select{width:100%;height:52px;padding:0 40px 0 16px;border:1.5px solid rgba(81,68,56,.3);border-radius:12px;background:#f4eee5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23514438' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;color:var(--marron);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+.fld select[aria-invalid=true]{border-color:#9b3b2a}
+.fila{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.pedido .fld select{border-color:rgba(233,223,208,.35)}
 .fld input[aria-invalid=true]{border-color:#9b3b2a}
 .err{margin:6px 0 0;color:#9b3b2a;font-size:14px}
 .sum{margin-top:22px;display:grid;gap:6px}
@@ -306,7 +310,9 @@ body.cat #catalogo{padding-bottom:96px}
       <form id="form-per" class="fper" novalidate>
         <label class="fld"><span>Nombre y apellido</span><input id="p-nom" autocomplete="name" required></label>
         <label class="fld"><span>Edad</span><input id="p-edad" type="number" inputmode="numeric" min="1" max="120" required></label>
-        <label class="fld"><span>Localidad y provincia</span><input id="p-loc" autocomplete="address-level2" placeholder="Por ejemplo, Morón, Buenos Aires"></label>
+        <label class="fld"><span>Localidad</span><input id="p-loc" autocomplete="address-level2" placeholder="Por ejemplo, Ramos Mejía"></label>
+        <div class="fila"><label class="fld"><span>Provincia</span><select id="p-prov" autocomplete="address-level1"><option value="">Elegí</option><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select></label>
+        <label class="fld cp"><span>Código postal</span><input id="p-cp" autocomplete="postal-code" inputmode="text" maxlength="8" placeholder="1704"></label></div>
         <label class="fld"><span>¿Dónde va la obra?</span><input id="p-lugar" placeholder="Living, dormitorio, oficina…"></label>
         <label class="fld"><span>Medida aproximada (ancho × alto)</span><input id="p-med" placeholder="Por ejemplo, 100 × 70 cm. Si no sabés, dejalo vacío."></label>
         <label class="fld"><span>Colores o estilo que te gustan</span><textarea id="p-gusto" rows="3" placeholder="Tonos tierra, abstracto, parecida a Velo de Oro…"></textarea></label>
@@ -334,7 +340,9 @@ body.cat #catalogo{padding-bottom:96px}
       <div class="sub"><span class="lbl">Tus datos</span>
         <label class="fld"><span>Nombre y apellido</span><input id="nom" name="nombre" autocomplete="name" required></label>
         <label class="fld"><span>Edad</span><input id="edad" name="edad" type="number" inputmode="numeric" min="1" max="120" required></label>
-        <label class="fld"><span>Localidad y provincia</span><input id="loc" name="localidad" autocomplete="address-level2" placeholder="Por ejemplo, Ramos Mejía, Buenos Aires" required></label>
+        <label class="fld"><span>Localidad</span><input id="loc" autocomplete="address-level2" placeholder="Por ejemplo, Ramos Mejía" required></label>
+        <div class="fila"><label class="fld"><span>Provincia</span><select id="prov" autocomplete="address-level1" required><option value="">Elegí</option><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select></label>
+        <label class="fld cp"><span>Código postal</span><input id="cp" autocomplete="postal-code" inputmode="text" maxlength="8" placeholder="1704" required></label></div>
         <p class="err" id="err" hidden></p></div>
       <div class="sum" id="sum"></div>
       <p class="note2">Envío gratis en Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela. Al resto del país, por correo, con costo a cotizar.</p>
@@ -400,10 +408,11 @@ const pago = () => $('form').pago.value;
 const ZONA = ['haedo', 'luzuriaga', 'moron', 'san justo', 'ramos mejia', 'villa sarmiento', 'ciudadela'];
 const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const envio = () => {
-  const l = norm($('loc').value.trim());
-  if (!l) return { txt: 'Según tu localidad', msg: '' };
-  return ZONA.some(z => l.includes(z)) ? { txt: 'Sin cargo', msg: 'sin cargo (zona de envío propio)' } : { txt: 'Por correo, a cotizar', msg: 'por correo, a cotizar' };
+  const l = norm($('loc').value.trim()), pr = $('prov').value;
+  if (!l || !pr) return { txt: 'Según tu localidad', msg: '' };
+  return pr === 'Buenos Aires' && ZONA.some(z => l.includes(z)) ? { txt: 'Sin cargo', msg: 'sin cargo (zona de envío propio)' } : { txt: 'Por correo, a cotizar', msg: 'por correo, a cotizar' };
 };
+const CP_OK = c => /^\d{4}$/.test(c) || /^[A-Za-z]\d{4}[A-Za-z]{3}$/.test(c);   // 1704 o C1425ABC
 
 // Descuentos no acumulables: 2 obras o más → 30 % off en la de menor valor; 1 obra en efectivo → 10 % off.
 const calc = () => {
@@ -452,18 +461,21 @@ $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeCa
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeCart(); });
 $('form').addEventListener('change', render);
 $('loc').addEventListener('input', () => { $('sum').innerHTML && render(); });
-['nom', 'edad', 'loc'].forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('err').hidden = true; }));
+['nom', 'edad', 'loc', 'prov', 'cp'].forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('err').hidden = true; }));
 
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const nom = $('nom').value.trim().replace(/\s+/g, ' '), edad = $('edad').value.trim(), n = Number(edad);
-  const loc = $('loc').value.trim().replace(/\s+/g, ' ');
-  const malNom = nom.length < 3, malEdad = !edad || !Number.isInteger(n) || n < 1 || n > 120, malLoc = loc.length < 3;
-  $('nom').setAttribute('aria-invalid', malNom); $('edad').setAttribute('aria-invalid', malEdad); $('loc').setAttribute('aria-invalid', malLoc);
-  if (malNom || malEdad || malLoc) {
-    $('err').textContent = malNom ? 'Escribí tu nombre y apellido.' : malEdad ? 'Escribí tu edad en números.' : 'Escribí tu localidad y provincia.';
-    $('err').hidden = false; (malNom ? $('nom') : malEdad ? $('edad') : $('loc')).focus(); return;
-  }
+  const loc = $('loc').value.trim().replace(/\s+/g, ' '), prov = $('prov').value, cp = $('cp').value.trim().replace(/\s+/g, '').toUpperCase();
+  const checks = [
+    ['nom', nom.length < 3, 'Escribí tu nombre y apellido.'],
+    ['edad', !edad || !Number.isInteger(n) || n < 1 || n > 120, 'Escribí tu edad en números.'],
+    ['loc', loc.length < 3, 'Escribí tu localidad.'],
+    ['prov', !prov, 'Elegí tu provincia.'],
+    ['cp', !CP_OK(cp), 'Escribí tu código postal (por ejemplo, 1704).']];
+  checks.forEach(([id, mal]) => $(id).setAttribute('aria-invalid', mal));
+  const malo = checks.find(c => c[1]);
+  if (malo) { $('err').textContent = malo[2]; $('err').hidden = false; $(malo[0]).focus(); return; }
   $('err').hidden = true;
   const r = calc();
   const msg = ['Hola! Quiero hacer este pedido:', '',
@@ -472,7 +484,7 @@ $('form').addEventListener('submit', e => {
     ...(r.dto ? [`Descuento (${r.txt}): − ${ars(r.dto)}`] : []),
     `Total: ${ars(r.total)}`,
     `Forma de pago: ${pago()}`,
-    `Envío a ${loc}: ${envio().msg}`, '',
+    `Envío a ${loc}, ${prov} (CP ${cp}): ${envio().msg}`, '',
     `Nombre y apellido: ${nom}`, `Edad: ${n}`, '',
     r.it.length > 1 ? '¿Están disponibles?' : '¿Está disponible?'].join('\n');
   const url = wa(msg), w = window.open(url, '_blank');
@@ -514,7 +526,7 @@ $('form-per').addEventListener('submit', e => {
   $('p-err').hidden = true;
   const msg = ['Hola! Quiero pedir una obra personalizada.', '',
     `Nombre y apellido: ${nom}`, `Edad: ${n}`,
-    `Localidad: ${v('p-loc') || 'a definir'}`,
+    `Localidad: ${[v('p-loc'), $('p-prov').value].filter(Boolean).join(', ') || 'a definir'}${v('p-cp') ? ` (CP ${v('p-cp').toUpperCase()})` : ''}`,
     `Lugar: ${v('p-lugar') || 'a definir'}`,
     `Medida aproximada: ${v('p-med') || 'a definir'}`,
     `Colores o estilo: ${v('p-gusto') || 'a definir'}`, '',
