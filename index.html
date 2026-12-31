@@ -159,6 +159,12 @@ body.cat #catalogo{padding-bottom:96px}
 .ej{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;margin-top:26px}
 .ej img{width:100%;height:auto;display:block;box-shadow:4px 7px 14px rgba(59,42,32,.25)}
 @media (max-width:600px){.ej{grid-template-columns:1fr 1fr}}
+.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px;max-width:860px}
+.env div{background:#efe7db;border-radius:10px;padding:20px 22px}
+.env .lbl{font-size:11px;color:var(--taupe)}
+.env b{display:block;margin-top:6px;font-weight:500;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.env p{margin:8px 0 0;color:var(--leche)}
+.envn{margin:16px 0 0;color:var(--leche);font-size:15px}
 .more{margin:22px 0 0}
 .more a{font-weight:500;text-underline-offset:4px}
 .more.dk a{color:var(--marron)}
@@ -235,6 +241,14 @@ body.cat #catalogo{padding-bottom:96px}
       <p>Estas obras ya tienen dueño. Podemos pintarte una similar, a la medida de tu espacio.</p>
       <div class="grid" id="vendidas"></div>
     </section>
+    <section class="sec" id="envios">
+      <h2>Envíos</h2>
+      <div class="env">
+        <div><span class="lbl">Sin cargo</span><b>Envío gratis en zona oeste</b><p>Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela.</p></div>
+        <div><span class="lbl">Todo el país</span><b>Envíos por correo</b><p>El costo depende de la medida de la obra y del destino. Te lo cotizamos por WhatsApp al confirmar tu pedido.</p></div>
+      </div>
+      <p class="envn">Todas las obras viajan embaladas y protegidas. No hacemos retiros en persona.</p>
+    </section>
   </div>
   <section class="promo">
     <div class="wrap">
@@ -266,7 +280,7 @@ body.cat #catalogo{padding-bottom:96px}
         <li><span class="num">02</span><div><h3>Compartí tus referencias</h3><p>Obras, colores, estilos o imágenes que te gusten. También podés elegir una obra de nuestro catálogo como punto de partida.</p></div></li>
         <li><span class="num">03</span><div><h3>Te armamos una propuesta</h3><p>Coordinamos la medida según tu ambiente y tus preferencias, la paleta de colores y el estilo. Te pasamos el presupuesto y acordamos el tiempo de elaboración.</p></div></li>
         <li><span class="num">04</span><div><h3>Confirmás y pintamos</h3><p>Con la seña del 50 % confirmamos el pedido y empezamos a pintar tu obra. Te mandamos fotos del avance.</p></div></li>
-        <li><span class="num">05</span><div><h3>Entrega</h3><p>Coordinamos la entrega o el envío de tu obra terminada.</p></div></li>
+        <li><span class="num">05</span><div><h3>Entrega</h3><p>Coordinamos el envío de tu obra terminada: sin cargo en zona oeste y por correo al resto del país.</p></div></li>
       </ol>
     </section>
     <section class="sec">
@@ -292,6 +306,7 @@ body.cat #catalogo{padding-bottom:96px}
       <form id="form-per" class="fper" novalidate>
         <label class="fld"><span>Nombre y apellido</span><input id="p-nom" autocomplete="name" required></label>
         <label class="fld"><span>Edad</span><input id="p-edad" type="number" inputmode="numeric" min="1" max="120" required></label>
+        <label class="fld"><span>Localidad y provincia</span><input id="p-loc" autocomplete="address-level2" placeholder="Por ejemplo, Morón, Buenos Aires"></label>
         <label class="fld"><span>¿Dónde va la obra?</span><input id="p-lugar" placeholder="Living, dormitorio, oficina…"></label>
         <label class="fld"><span>Medida aproximada (ancho × alto)</span><input id="p-med" placeholder="Por ejemplo, 100 × 70 cm. Si no sabés, dejalo vacío."></label>
         <label class="fld"><span>Colores o estilo que te gustan</span><textarea id="p-gusto" rows="3" placeholder="Tonos tierra, abstracto, parecida a Velo de Oro…"></textarea></label>
@@ -319,8 +334,10 @@ body.cat #catalogo{padding-bottom:96px}
       <div class="sub"><span class="lbl">Tus datos</span>
         <label class="fld"><span>Nombre y apellido</span><input id="nom" name="nombre" autocomplete="name" required></label>
         <label class="fld"><span>Edad</span><input id="edad" name="edad" type="number" inputmode="numeric" min="1" max="120" required></label>
+        <label class="fld"><span>Localidad y provincia</span><input id="loc" name="localidad" autocomplete="address-level2" placeholder="Por ejemplo, Ramos Mejía, Buenos Aires" required></label>
         <p class="err" id="err" hidden></p></div>
       <div class="sum" id="sum"></div>
+      <p class="note2">Envío gratis en Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela. Al resto del país, por correo, con costo a cotizar.</p>
       <p class="note2">Promociones no acumulables: llevando 2 obras o más se aplica el 30 % off en la de menor valor; el 10 % off en efectivo es para una sola obra.</p>
       <button class="wa send" type="submit"><svg class="ic" viewBox="0 0 24 24"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
       <p class="note2">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
@@ -379,6 +396,15 @@ const $ = id => document.getElementById(id);
 const save = () => { try { localStorage.setItem('veta-carrito', JSON.stringify(cart)); } catch (e) {} };
 const pago = () => $('form').pago.value;
 
+// Envío: gratis en la zona propia; al resto del país por correo, a cotizar.
+const ZONA = ['haedo', 'luzuriaga', 'moron', 'san justo', 'ramos mejia', 'villa sarmiento', 'ciudadela'];
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const envio = () => {
+  const l = norm($('loc').value.trim());
+  if (!l) return { txt: 'Según tu localidad', msg: '' };
+  return ZONA.some(z => l.includes(z)) ? { txt: 'Sin cargo', msg: 'sin cargo (zona de envío propio)' } : { txt: 'Por correo, a cotizar', msg: 'por correo, a cotizar' };
+};
+
 // Descuentos no acumulables: 2 obras o más → 30 % off en la de menor valor; 1 obra en efectivo → 10 % off.
 const calc = () => {
   const it = cart.map(id => disp.get(id));
@@ -407,6 +433,7 @@ const render = () => {
     <div class="pr">${ars(p)}<button class="rm" type="button" data-id="${f}">Quitar</button></div></li>`).join('');
   $('sum').innerHTML = `<div><span>Subtotal</span><span>${ars(r.subtotal)}</span></div>`
     + (r.dto ? `<div class="dto"><span>${r.txt}</span><span>− ${ars(r.dto)}</span></div>` : '')
+    + `<div class="dto"><span>Envío</span><span>${envio().txt}</span></div>`
     + `<div class="tot"><span>Total</span><span>${ars(r.total)}</span></div>`;
   if (!cart.length) closeCart();
 };
@@ -424,15 +451,18 @@ $('close').addEventListener('click', closeCart);
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeCart(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeCart(); });
 $('form').addEventListener('change', render);
+$('loc').addEventListener('input', () => { $('sum').innerHTML && render(); });
+['nom', 'edad', 'loc'].forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('err').hidden = true; }));
 
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const nom = $('nom').value.trim().replace(/\s+/g, ' '), edad = $('edad').value.trim(), n = Number(edad);
-  const malNom = nom.length < 3, malEdad = !edad || !Number.isInteger(n) || n < 1 || n > 120;
-  $('nom').setAttribute('aria-invalid', malNom); $('edad').setAttribute('aria-invalid', malEdad);
-  if (malNom || malEdad) {
-    $('err').textContent = malNom ? 'Escribí tu nombre y apellido.' : 'Escribí tu edad en números.';
-    $('err').hidden = false; (malNom ? $('nom') : $('edad')).focus(); return;
+  const loc = $('loc').value.trim().replace(/\s+/g, ' ');
+  const malNom = nom.length < 3, malEdad = !edad || !Number.isInteger(n) || n < 1 || n > 120, malLoc = loc.length < 3;
+  $('nom').setAttribute('aria-invalid', malNom); $('edad').setAttribute('aria-invalid', malEdad); $('loc').setAttribute('aria-invalid', malLoc);
+  if (malNom || malEdad || malLoc) {
+    $('err').textContent = malNom ? 'Escribí tu nombre y apellido.' : malEdad ? 'Escribí tu edad en números.' : 'Escribí tu localidad y provincia.';
+    $('err').hidden = false; (malNom ? $('nom') : malEdad ? $('edad') : $('loc')).focus(); return;
   }
   $('err').hidden = true;
   const r = calc();
@@ -441,7 +471,8 @@ $('form').addEventListener('submit', e => {
     `Subtotal: ${ars(r.subtotal)}`,
     ...(r.dto ? [`Descuento (${r.txt}): − ${ars(r.dto)}`] : []),
     `Total: ${ars(r.total)}`,
-    `Forma de pago: ${pago()}`, '',
+    `Forma de pago: ${pago()}`,
+    `Envío a ${loc}: ${envio().msg}`, '',
     `Nombre y apellido: ${nom}`, `Edad: ${n}`, '',
     r.it.length > 1 ? '¿Están disponibles?' : '¿Está disponible?'].join('\n');
   const url = wa(msg), w = window.open(url, '_blank');
@@ -483,6 +514,7 @@ $('form-per').addEventListener('submit', e => {
   $('p-err').hidden = true;
   const msg = ['Hola! Quiero pedir una obra personalizada.', '',
     `Nombre y apellido: ${nom}`, `Edad: ${n}`,
+    `Localidad: ${v('p-loc') || 'a definir'}`,
     `Lugar: ${v('p-lugar') || 'a definir'}`,
     `Medida aproximada: ${v('p-med') || 'a definir'}`,
     `Colores o estilo: ${v('p-gusto') || 'a definir'}`, '',
