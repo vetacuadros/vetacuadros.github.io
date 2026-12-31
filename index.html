@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
 .card{display:flex;flex-direction:column;background:#efe7db;border-radius:6px;overflow:hidden}
 .pic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:24px;background:#e3d8c7}
 .pic img{max-width:100%;max-height:100%;box-shadow:5px 9px 18px rgba(59,42,32,.28);display:block}
-.badge{position:absolute;top:14px;right:14px;width:74px;height:74px;border-radius:50%;background:var(--choco);color:var(--crema);display:grid;place-items:center;transform:rotate(-8deg);font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.badge{position:absolute;top:14px;right:14px;width:74px;height:74px;border-radius:50%;background:var(--choco);color:var(--crema);display:grid;place-items:center;font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .badge::after{content:"";position:absolute;inset:5px;border:1px solid rgba(233,223,208,.6);border-radius:50%}
 .info{display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;flex:1}
 .head{padding:22px 22px 16px}
@@ -72,6 +72,16 @@ button{font:inherit;color:inherit}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:auto;border-radius:999px;background:var(--marron);color:var(--crema);text-decoration:none;font-weight:500;font-size:16px}
 .wa svg{width:21px;height:21px}
 .wa:hover{background:var(--choco)}
+button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:16px}
+.wa .chev{width:18px;height:18px;transition:transform .2s}
+.card.open .wa .chev{transform:rotate(180deg)}
+.pay{display:none;gap:8px}
+.card.open .pay{display:grid}
+.pay .lbl{font-size:10px;color:var(--taupe);margin-top:2px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 18px;border:1px solid rgba(81,68,56,.35);border-radius:999px;color:var(--marron);text-decoration:none;font-weight:500;font-size:15px}
+.opt span{font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.opt:hover{background:rgba(81,68,56,.08)}
+.safe{font-size:13px;color:var(--taupe);margin:2px 4px 0;line-height:1.4}
 .promo{margin-top:64px;background:var(--marron);color:var(--crema);padding:52px 20px 60px}
 .promo h2{font-size:clamp(32px,7vw,46px)}
 .promo>.wrap>p{max-width:52ch;opacity:.9}
@@ -129,7 +139,7 @@ button{font:inherit;color:inherit}
     <img src="logo_crema.png" alt="VETA">
     <span class="lbl">Catálogo de obras</span>
     <h1>Obras originales,<br>pintadas a mano</h1>
-    <p>Tocá «Consultar por WhatsApp» en cada obra para escribirnos.</p>
+    <p>Cada obra es única. Tocá «Comprar esta obra», elegí cómo pagar y te confirmamos la disponibilidad por WhatsApp antes del pago.</p>
   </section>
   <div class="wrap">
     <section class="sec">
@@ -139,14 +149,14 @@ button{font:inherit;color:inherit}
     </section>
     <section class="sec">
       <h2>Vendidas</h2>
-      <p>Podemos pintarte una similar, a la medida de tu espacio.</p>
+      <p>Estas obras ya tienen dueño. Podemos pintarte una similar, a la medida de tu espacio.</p>
       <div class="grid" id="vendidas"></div>
     </section>
   </div>
   <section class="promo">
     <div class="wrap">
       <h2>¿Te gustó alguna obra?</h2>
-      <p>Escribinos y te contamos todo: disponibilidad, envíos y formas de pago. También hacemos obras a medida, pensadas para tu espacio.</p>
+      <p>Escribinos y te contamos todo: envíos, formas de pago y la promo llevando 2 obras. También hacemos obras a medida, pensadas para tu espacio.</p>
       <div class="pbox">
         <div><span class="lbl">Pago en efectivo</span><b>10 % off</b><span>en todas las obras</span></div>
         <div><span class="lbl">Llevando 2 obras</span><b>30 % off</b><span>en la de menor valor</span></div>
@@ -174,18 +184,34 @@ const obras = [
 const ars = n => '$ ' + n.toLocaleString('es-AR');
 const wa = t => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t);
 const icon = '<svg viewBox="0 0 24 24"><use href="#wa"/></svg>';
+const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const card = ([f,n,w,h,p]) => {
   const sold = !p;
-  const msg = sold ? `Hola! Vi la obra "${n}" en el catálogo. Ya está vendida, ¿podrían hacerme una similar a medida?`
-                   : `Hola! Me interesa la obra "${n}" (${w} × ${h} cm). ¿Está disponible?`;
+  const obra = `"${n}" (${w} × ${h} cm)`;
+  const pedir = (medio) => wa(`Hola! Quiero comprar la obra ${obra}, de ${ars(p)}. ¿Está disponible? Pagaría con ${medio}.`);
+  const accion = sold
+    ? `<a class="wa" href="${wa(`Hola! Vi la obra ${obra} en el catálogo, que ya está vendida. Me gustaría encargar una similar.`)}" target="_blank" rel="noopener">${icon}Encargar una similar</a>`
+    : `<button class="wa" type="button" aria-expanded="false">Comprar esta obra${chev}</button>
+      <div class="pay">
+        <span class="lbl">¿Cómo querés pagar?</span>
+        <a class="opt" href="${pedir('transferencia')}" target="_blank" rel="noopener">Transferencia</a>
+        <a class="opt" href="${pedir('efectivo (10 % off)')}" target="_blank" rel="noopener">Efectivo<span>10 % off</span></a>
+        <a class="opt" href="${pedir('Mercado Pago')}" target="_blank" rel="noopener">Mercado Pago</a>
+        <p class="safe">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
+      </div>`;
   return `<article class="card">
     <div class="head"><span class="lbl">${sold ? 'Obra vendida' : 'Obra original'}</span><h3>${n}</h3></div>
     <div class="pic"><img src="obras/${f}.jpg" alt="${n}" loading="lazy">${sold ? '<div class="badge">Vendido</div>' : ''}</div>
     <div class="info">
       <div class="meta"><div><small>Medidas</small><b>${w} × ${h} cm</b></div><div><small>${sold ? 'Estado' : 'Precio'}</small><b>${sold ? 'Vendida' : ars(p)}</b></div></div>
-      <a class="wa" href="${wa(msg)}" target="_blank" rel="noopener">${icon}${sold ? 'Encargá una similar' : 'Consultar por WhatsApp'}</a>
+      ${accion}
     </div></article>`;
 };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.wa'); if (!b) return;
+  const c = b.closest('.card'), o = c.classList.toggle('open');
+  b.setAttribute('aria-expanded', o);
+});
 document.getElementById('venta').innerHTML = obras.filter(o => o[4]).map(card).join('');
 document.getElementById('vendidas').innerHTML = obras.filter(o => !o[4]).map(card).join('');
 
