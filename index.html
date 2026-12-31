@@ -163,17 +163,11 @@ body.cat #catalogo{padding-bottom:96px}
 .ej{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;margin-top:26px}
 .ej img{width:100%;height:auto;display:block;box-shadow:4px 7px 14px rgba(59,42,32,.25)}
 @media (max-width:600px){.ej{grid-template-columns:1fr 1fr}}
-.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:26px;max-width:1000px}
-.env div{background:#efe7db;border-radius:10px;padding:20px 22px}
-.env .lbl{font-size:11px;color:var(--taupe)}
-.env b{display:block;margin-top:6px;font-weight:500;font-size:22px;letter-spacing:-.01em;line-height:1.2}
-.env p{margin:8px 0 0;color:var(--leche)}
-.envn{margin:16px 0 0;color:var(--leche);font-size:15px}
-.envh{margin-top:34px;font-size:24px}
-.envs{margin-top:14px}
-.envs li{grid-template-columns:44px 1fr;padding:16px 0}
-.envs .num{font-family:Etiquetas;font-weight:600;font-size:13px;letter-spacing:.12em;padding-top:4px}
-.envs p{margin:0;font-size:17px;color:var(--marron);line-height:1.45}
+.envc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.envc li{background:#efe7db;border-radius:10px;padding:12px 14px}
+.envc b{display:block;font-weight:500;font-size:16px}
+.envc span{display:block;margin-top:3px;font-size:14px;color:var(--leche);line-height:1.4}
+.envp{margin:10px 0 0;font-size:13px;color:var(--leche);line-height:1.45}
 .more{margin:22px 0 0}
 .more a{font-weight:500;text-underline-offset:4px}
 .more.dk a{color:var(--marron)}
@@ -249,22 +243,6 @@ body.cat #catalogo{padding-bottom:96px}
       <h2>Vendidas</h2>
       <p>Estas obras ya tienen dueño. Podemos pintarte una similar, a la medida de tu espacio.</p>
       <div class="grid" id="vendidas"></div>
-    </section>
-    <section class="sec" id="envios">
-      <h2>Envíos</h2>
-      <div class="env">
-        <div><span class="lbl">Zona oeste y Capital</span><b>Envío gratis</b><p>Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento, Ciudadela y Capital Federal. Enviamos tu obra por correo sin costo.</p></div>
-        <div><span class="lbl">Obras de gran tamaño</span><b>Flete a cargo del comprador</b><p>Si por su medida la obra no puede viajar por correo y hay que contratar un flete, ese envío lo abona el comprador.</p></div>
-        <div><span class="lbl">Resto del país</span><b>A cargo del comprador</b><p>Enviamos a todo el país por correo, empresa de transporte o flete, según la medida de la obra y el destino.</p></div>
-      </div>
-      <h3 class="envh">Cómo coordinamos el envío</h3>
-      <ol class="steps envs">
-        <li><span class="num">01</span><div><p>Hacés tu pedido con tu localidad, provincia y código postal.</p></div></li>
-        <li><span class="num">02</span><div><p>Según la medida de la obra y el destino, te confirmamos cómo viaja y si el envío es gratis.</p></div></li>
-        <li><span class="num">03</span><div><p>Si el envío tiene costo, te pasamos toda la información: el precio, el medio de envío y los tiempos.</p></div></li>
-        <li><span class="num">04</span><div><p>Confirmás y despachamos tu obra embalada y protegida.</p></div></li>
-      </ol>
-      <p class="envn">No hacemos retiros en persona.</p>
     </section>
   </div>
   <section class="promo">
@@ -357,8 +335,14 @@ body.cat #catalogo{padding-bottom:96px}
         <div class="fila"><label class="fld"><span>Provincia</span><select id="prov" autocomplete="address-level1" required><option value="">Elegí</option><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select></label>
         <label class="fld cp"><span>Código postal</span><input id="cp" autocomplete="postal-code" inputmode="text" maxlength="8" placeholder="1704" required></label></div>
         <p class="err" id="err" hidden></p></div>
+      <div class="sub" id="envios"><span class="lbl">Envíos</span>
+        <ul class="envc">
+          <li><b>Envío gratis en zona oeste y Capital</b><span>Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento, Ciudadela y Capital Federal, por correo y sin costo.</span></li>
+          <li><b>Obras de gran tamaño</b><span>Si por su medida la obra no puede viajar por correo y hay que contratar un flete, el envío es a cargo del comprador.</span></li>
+          <li><b>Resto del país</b><span>A cargo del comprador, por correo, empresa de transporte o flete, según la medida de la obra y el destino.</span></li>
+        </ul>
+        <p class="envp">Cuando el envío tiene costo, te lo cotizamos y te pasamos toda la información (precio, medio y tiempos) antes de confirmar. Todas las obras viajan embaladas y protegidas. No hacemos retiros en persona.</p></div>
       <div class="sum" id="sum"></div>
-      <p class="note2">Envío gratis por correo en zona oeste (Haedo, Villa Luzuriaga, Morón, San Justo, Ramos Mejía, Villa Sarmiento y Ciudadela) y Capital Federal. Si la obra necesita flete por su tamaño, o si es para el resto del país, el envío es a cargo del comprador: te lo cotizamos antes de confirmar.</p>
       <p class="note2">Promociones no acumulables: llevando 2 obras o más se aplica el 30 % off en la de menor valor; el 10 % off en efectivo es para una sola obra.</p>
       <button class="wa send" type="submit"><svg class="ic" viewBox="0 0 24 24"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
       <p class="note2">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
