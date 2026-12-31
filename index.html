@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VETA cuadros</title>
-<meta name="claude:search" content="Página de enlaces de una marca de cuadros pintados a mano, con cuatro botones: ver el catálogo de obras, escribir por WhatsApp, ir a Instagram y a Mercado Libre. El catálogo se abre dentro de la página, con fotos, medidas, precios y botón de consulta por cada obra, y un botón para volver al menú. Fondo chocolate y crema, con un sonido suave de click al tocar los botones. Similar a una página tipo link in bio o Linktree.">
+<meta name="claude:search" content="Página de enlaces de una marca de cuadros pintados a mano, con cuatro botones: ver el catálogo de obras, escribir por WhatsApp, ir a Instagram y a Mercado Libre. El catálogo se abre dentro de la página, con fotos, medidas, precios y botón de consulta por cada obra, carrito para sumar varias obras con el descuento aplicado y envío del pedido por WhatsApp, y un botón para volver al menú. Fondo chocolate y crema. Similar a una página tipo link in bio o Linktree.">
 <style>
 @font-face{font-family:Principal;src:url(BricolageVar.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:Etiquetas;src:url(Poppins600.woff2) format("woff2");font-weight:600 700;font-display:swap}
@@ -73,15 +73,48 @@ button{font:inherit;color:inherit}
 .wa svg{width:21px;height:21px}
 .wa:hover{background:var(--choco)}
 button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:16px}
-.wa .chev{width:18px;height:18px;transition:transform .2s}
-.card.open .wa .chev{transform:rotate(180deg)}
-.pay{display:none;gap:8px}
-.card.open .pay{display:grid}
-.pay .lbl{font-size:10px;color:var(--taupe);margin-top:2px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 18px;border:1px solid rgba(81,68,56,.35);border-radius:999px;color:var(--marron);text-decoration:none;font-weight:500;font-size:15px}
-.opt span{font-family:Etiquetas;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
-.opt:hover{background:rgba(81,68,56,.08)}
-.safe{font-size:13px;color:var(--taupe);margin:2px 4px 0;line-height:1.4}
+.wa svg.ic{width:20px;height:20px}
+.card.in .wa{background:transparent;color:var(--marron);border:1.5px solid var(--marron)}
+.card.in .wa:hover{background:rgba(81,68,56,.08)}
+
+/* ---------- carrito ---------- */
+.bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;width:min(calc(100% - 32px),460px);min-height:60px;padding:0 22px;border:1.5px solid rgba(233,223,208,.35);border-radius:999px;background:var(--choco);color:var(--crema);cursor:pointer;font-weight:500;font-size:16px}
+.bar .n{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--crema);color:var(--choco);font-family:Etiquetas;font-weight:600;font-size:13px}
+.bar .t{margin-left:auto}
+body.cat #catalogo{padding-bottom:96px}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(59,42,32,.55)}
+.panel{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--crema);color:var(--marron);border-radius:18px 18px 0 0;padding:24px 22px max(24px,env(safe-area-inset-bottom))}
+.panel .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel h2{font-size:32px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(81,68,56,.35);background:transparent;cursor:pointer;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.items{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.items li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(81,68,56,.15)}
+.items img{width:64px;height:64px;object-fit:contain;background:#e3d8c7;padding:6px;border-radius:4px}
+.items b{display:block;font-weight:500;font-size:18px;line-height:1.2}
+.items small{color:var(--taupe);font-size:14px}
+.items .pr{text-align:right;font-weight:500}
+.items .rm{display:block;margin-top:2px;border:0;background:none;padding:4px 0;color:var(--taupe);font-size:13px;text-decoration:underline;cursor:pointer}
+.sub{margin-top:22px}
+.sub .lbl{display:block;font-size:11px;color:var(--taupe);margin-bottom:10px}
+.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pays label{position:relative}
+.pays input{position:absolute;opacity:0}
+.pays span{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px 8px;border:1.5px solid rgba(81,68,56,.3);border-radius:12px;font-weight:500;font-size:15px;line-height:1.2;cursor:pointer}
+.pays input:checked+span{border-color:var(--marron);background:var(--marron);color:var(--crema)}
+.pays input:focus-visible+span{outline:3px solid var(--taupe);outline-offset:2px}
+.fld{display:grid;gap:6px;margin-top:12px}
+.fld span{font-size:14px;color:var(--leche)}
+.fld input{width:100%;height:52px;padding:0 16px;border:1.5px solid rgba(81,68,56,.3);border-radius:12px;background:#f4eee5;color:var(--marron);font:inherit;font-size:17px}
+.fld input:focus{outline:none;border-color:var(--marron)}
+.fld input[aria-invalid=true]{border-color:#9b3b2a}
+.err{margin:6px 0 0;color:#9b3b2a;font-size:14px}
+.sum{margin-top:22px;display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .dto{color:var(--leche)}
+.sum .tot{margin-top:6px;padding-top:10px;border-top:1px solid rgba(81,68,56,.25);font-weight:500;font-size:22px;letter-spacing:-.01em}
+.panel .note2{margin:10px 0 0;font-size:13px;color:var(--taupe);line-height:1.45}
+.send{margin-top:18px;min-height:56px;font-size:17px}
 .promo{margin-top:64px;background:var(--marron);color:var(--crema);padding:52px 20px 60px}
 .promo h2{font-size:clamp(32px,7vw,46px)}
 .promo>.wrap>p{max-width:52ch;opacity:.9}
@@ -139,7 +172,7 @@ button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;font-s
     <img src="logo_crema.png" alt="VETA">
     <span class="lbl">Catálogo de obras</span>
     <h1>Obras originales,<br>pintadas a mano</h1>
-    <p>Cada obra es única. Tocá «Comprar esta obra», elegí cómo pagar y te confirmamos la disponibilidad por WhatsApp antes del pago.</p>
+    <p>Cada obra es única. Sumá al carrito las que te gusten y mandanos el pedido por WhatsApp: te confirmamos la disponibilidad antes del pago.</p>
   </section>
   <div class="wrap">
     <section class="sec">
@@ -156,7 +189,7 @@ button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;font-s
   <section class="promo">
     <div class="wrap">
       <h2>¿Te gustó alguna obra?</h2>
-      <p>Escribinos y te contamos todo: envíos, formas de pago y la promo llevando 2 obras. También hacemos obras a medida, pensadas para tu espacio.</p>
+      <p>Escribinos y te contamos todo: envíos y formas de pago. En el carrito el descuento se aplica solo. También hacemos obras a medida, pensadas para tu espacio.</p>
       <div class="pbox">
         <div><span class="lbl">Pago en efectivo</span><b>10 % off</b><span>en todas las obras</span></div>
         <div><span class="lbl">Llevando 2 obras</span><b>30 % off</b><span>en la de menor valor</span></div>
@@ -165,6 +198,32 @@ button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;font-s
       <a class="wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escribinos por WhatsApp →</a>
       <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
     </div>
+  </section>
+</div>
+
+<button class="bar" id="bar" type="button" hidden><span class="n" id="bar-n">0</span><span id="bar-l">Ver carrito</span><span class="t" id="bar-t"></span></button>
+
+<div class="sheet" id="sheet" hidden>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+    <div class="hd"><h2 id="cart-h">Tu pedido</h2>
+      <button class="x" id="close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="items" id="items"></ul>
+    <form id="form" novalidate>
+      <div class="sub"><span class="lbl">Forma de pago</span>
+        <div class="pays">
+          <label><input type="radio" name="pago" value="Transferencia" checked><span>Transferencia</span></label>
+          <label><input type="radio" name="pago" value="Efectivo"><span>Efectivo</span></label>
+          <label><input type="radio" name="pago" value="Mercado Pago"><span>Mercado Pago</span></label>
+        </div></div>
+      <div class="sub"><span class="lbl">Tus datos</span>
+        <label class="fld"><span>Nombre y apellido</span><input id="nom" name="nombre" autocomplete="name" required></label>
+        <label class="fld"><span>Edad</span><input id="edad" name="edad" type="number" inputmode="numeric" min="1" max="120" required></label>
+        <p class="err" id="err" hidden></p></div>
+      <div class="sum" id="sum"></div>
+      <p class="note2">Promociones no acumulables: llevando 2 obras o más se aplica el 30 % off en la de menor valor; el 10 % off en efectivo es para una sola obra.</p>
+      <button class="wa send" type="submit"><svg class="ic" viewBox="0 0 24 24"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
+      <p class="note2">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
+    </form>
   </section>
 </div>
 
@@ -184,22 +243,12 @@ const obras = [
 const ars = n => '$ ' + n.toLocaleString('es-AR');
 const wa = t => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t);
 const icon = '<svg viewBox="0 0 24 24"><use href="#wa"/></svg>';
-const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const card = ([f,n,w,h,p]) => {
   const sold = !p;
-  const obra = `"${n}" (${w} × ${h} cm)`;
-  const pedir = (medio) => wa(`Hola! Quiero comprar la obra ${obra}, de ${ars(p)}. ¿Está disponible? Pagaría con ${medio}.`);
   const accion = sold
-    ? `<a class="wa" href="${wa(`Hola! Vi la obra ${obra} en el catálogo, que ya está vendida. Me gustaría encargar una similar.`)}" target="_blank" rel="noopener">${icon}Encargar una similar</a>`
-    : `<button class="wa" type="button" aria-expanded="false">Comprar esta obra${chev}</button>
-      <div class="pay">
-        <span class="lbl">¿Cómo querés pagar?</span>
-        <a class="opt" href="${pedir('transferencia')}" target="_blank" rel="noopener">Transferencia</a>
-        <a class="opt" href="${pedir('efectivo (10 % off)')}" target="_blank" rel="noopener">Efectivo<span>10 % off</span></a>
-        <a class="opt" href="${pedir('Mercado Pago')}" target="_blank" rel="noopener">Mercado Pago</a>
-        <p class="safe">Se abre WhatsApp con tu pedido. Te confirmamos la disponibilidad y recién ahí te pasamos los datos para pagar.</p>
-      </div>`;
-  return `<article class="card">
+    ? `<a class="wa" href="${wa(`Hola! Vi la obra "${n}" (${w} × ${h} cm) en el catálogo, que ya está vendida. Me gustaría encargar una similar.`)}" target="_blank" rel="noopener">${icon}Encargar una similar</a>`
+    : `<button class="wa add" type="button" data-id="${f}">Agregar al carrito</button>`;
+  return `<article class="card" data-id="${f}">
     <div class="head"><span class="lbl">${sold ? 'Obra vendida' : 'Obra original'}</span><h3>${n}</h3></div>
     <div class="pic"><img src="obras/${f}.jpg" alt="${n}" loading="lazy">${sold ? '<div class="badge">Vendido</div>' : ''}</div>
     <div class="info">
@@ -207,13 +256,85 @@ const card = ([f,n,w,h,p]) => {
       ${accion}
     </div></article>`;
 };
-document.addEventListener('click', e => {
-  const b = e.target.closest('button.wa'); if (!b) return;
-  const c = b.closest('.card'), o = c.classList.toggle('open');
-  b.setAttribute('aria-expanded', o);
-});
 document.getElementById('venta').innerHTML = obras.filter(o => o[4]).map(card).join('');
 document.getElementById('vendidas').innerHTML = obras.filter(o => !o[4]).map(card).join('');
+
+/* ---------- carrito (cada obra es única: se agrega una sola vez) ---------- */
+const disp = new Map(obras.filter(o => o[4]).map(o => [o[0], o]));
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('veta-carrito') || '[]').filter(id => disp.has(id)); } catch (e) {}
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem('veta-carrito', JSON.stringify(cart)); } catch (e) {} };
+const pago = () => $('form').pago.value;
+
+// Descuentos no acumulables: 2 obras o más → 30 % off en la de menor valor; 1 obra en efectivo → 10 % off.
+const calc = () => {
+  const it = cart.map(id => disp.get(id));
+  const subtotal = it.reduce((t, o) => t + o[4], 0);
+  let dto = 0, txt = '';
+  if (it.length >= 2) {
+    const menor = it.reduce((m, o) => o[4] < m[4] ? o : m);
+    dto = Math.round(menor[4] * 0.3); txt = `30 % off en ${menor[1]}`;
+  } else if (it.length === 1 && pago() === 'Efectivo') {
+    dto = Math.round(subtotal * 0.1); txt = '10 % off pagando en efectivo';
+  }
+  return { it, subtotal, dto, txt, total: subtotal - dto };
+};
+
+const render = () => {
+  document.querySelectorAll('#venta .card').forEach(c => {
+    const on = cart.includes(c.dataset.id), b = c.querySelector('.add');
+    c.classList.toggle('in', on); b.textContent = on ? 'En el carrito · Quitar' : 'Agregar al carrito';
+    b.setAttribute('aria-pressed', on);
+  });
+  const r = calc();
+  $('bar').hidden = !cart.length || !document.body.classList.contains('cat');
+  $('bar-n').textContent = cart.length;
+  $('bar-t').textContent = cart.length ? ars(r.total) : '';
+  $('items').innerHTML = r.it.map(([f,n,w,h,p]) => `<li><img src="obras/${f}.jpg" alt=""><div><b>${n}</b><small>${w} × ${h} cm</small></div>
+    <div class="pr">${ars(p)}<button class="rm" type="button" data-id="${f}">Quitar</button></div></li>`).join('');
+  $('sum').innerHTML = `<div><span>Subtotal</span><span>${ars(r.subtotal)}</span></div>`
+    + (r.dto ? `<div class="dto"><span>${r.txt}</span><span>− ${ars(r.dto)}</span></div>` : '')
+    + `<div class="tot"><span>Total</span><span>${ars(r.total)}</span></div>`;
+  if (!cart.length) closeCart();
+};
+const openCart = () => { $('sheet').hidden = false; document.body.style.overflow = 'hidden'; $('close').focus(); };
+const closeCart = () => { $('sheet').hidden = true; document.body.style.overflow = ''; };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.add, .rm'); if (!b) return;
+  const id = b.dataset.id, i = cart.indexOf(id);
+  i < 0 ? cart.push(id) : cart.splice(i, 1);
+  save(); render();
+});
+$('bar').addEventListener('click', openCart);
+$('close').addEventListener('click', closeCart);
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeCart(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeCart(); });
+$('form').addEventListener('change', render);
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nom = $('nom').value.trim().replace(/\s+/g, ' '), edad = $('edad').value.trim(), n = Number(edad);
+  const malNom = nom.length < 3, malEdad = !edad || !Number.isInteger(n) || n < 1 || n > 120;
+  $('nom').setAttribute('aria-invalid', malNom); $('edad').setAttribute('aria-invalid', malEdad);
+  if (malNom || malEdad) {
+    $('err').textContent = malNom ? 'Escribí tu nombre y apellido.' : 'Escribí tu edad en números.';
+    $('err').hidden = false; (malNom ? $('nom') : $('edad')).focus(); return;
+  }
+  $('err').hidden = true;
+  const r = calc();
+  const msg = ['Hola! Quiero hacer este pedido:', '',
+    ...r.it.map(([f,n,w,h,p]) => `• ${n} (${w} × ${h} cm): ${ars(p)}`), '',
+    `Subtotal: ${ars(r.subtotal)}`,
+    ...(r.dto ? [`Descuento (${r.txt}): − ${ars(r.dto)}`] : []),
+    `Total: ${ars(r.total)}`,
+    `Forma de pago: ${pago()}`, '',
+    `Nombre y apellido: ${nom}`, `Edad: ${n}`, '',
+    r.it.length > 1 ? '¿Están disponibles?' : '¿Está disponible?'].join('\n');
+  const url = wa(msg), w = window.open(url, '_blank');
+  if (w) w.opener = null; else location.href = url;   // algunos navegadores (como el de Instagram) bloquean ventanas nuevas
+});
 
 const ml = document.getElementById('go-ml');
 if (ML_URL) ml.href = ML_URL;
@@ -225,6 +346,7 @@ const menu = document.getElementById('menu'), cat = document.getElementById('cat
 const show = () => {
   const c = location.hash === '#catalogo';
   menu.hidden = c; cat.hidden = !c; document.body.classList.toggle('cat', c);
+  if (!c) closeCart(); render();
   window.scrollTo(0, 0);
 };
 addEventListener('hashchange', show); show();
