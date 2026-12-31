@@ -49,7 +49,12 @@ button{font:inherit;color:inherit}
 .hero{background:var(--choco);color:var(--crema);text-align:center;padding:56px 20px 60px}
 .hero img{width:110px}
 .hero .lbl{display:block;margin-top:22px;opacity:.8}
-.hero h1{font-size:clamp(36px,8vw,52px);margin-top:14px}
+.hero h1{font-size:clamp(36px,8vw,52px);margin-top:26px}
+.hp{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:30px auto 0}
+.hp div{border:1px solid rgba(233,223,208,.45);border-radius:10px;padding:16px 12px}
+.hp b{display:block;font-weight:500;font-size:clamp(26px,7vw,32px);letter-spacing:-.03em;line-height:1}
+.hp span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.85}
+.hero .hn{margin:14px auto 0;font-family:Etiquetas;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
 .hero p{margin:16px auto 0;max-width:34ch;opacity:.85}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec{padding:52px 0 8px}
@@ -118,12 +123,6 @@ body.cat #catalogo{padding-bottom:96px}
 .promo{margin-top:64px;background:var(--marron);color:var(--crema);padding:52px 20px 60px}
 .promo h2{font-size:clamp(32px,7vw,46px)}
 .promo>.wrap>p{max-width:52ch;opacity:.9}
-.pbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px;max-width:640px}
-.pbox div{border:1px solid rgba(233,223,208,.5);border-radius:10px;padding:18px 20px}
-.pbox .lbl{font-size:11px;opacity:.8}
-.pbox b{display:block;font-weight:500;font-size:34px;letter-spacing:-.03em;margin-top:4px}
-.pbox span{font-size:14px;opacity:.85}
-.note{margin:14px 0 0;font-size:15px;opacity:.9}
 .promo .wa{display:inline-flex;margin-top:28px;padding:0 28px;background:var(--crema);color:var(--choco);min-height:56px;font-size:17px}
 .fine{margin-top:18px;font-size:13px;opacity:.7}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -170,13 +169,17 @@ body.cat #catalogo{padding-bottom:96px}
   </header>
   <section class="hero">
     <img src="logo_crema.png" alt="VETA">
-    <span class="lbl">Catálogo de obras</span>
     <h1>Obras originales,<br>pintadas a mano</h1>
+    <div class="hp">
+      <div><b>30 % off</b><span>llevando 2 obras, en la de menor valor</span></div>
+      <div><b>10 % off</b><span>pagando en efectivo</span></div>
+    </div>
+    <p class="hn">Promociones no acumulables</p>
   </section>
   <div class="wrap">
     <section class="sec">
       <h2>Disponibles</h2>
-      <p>Cada obra es única. Sumá al carrito las que te gusten y mandanos el pedido por WhatsApp: te confirmamos la disponibilidad antes del pago. Medidas en centímetros, ancho × alto.</p>
+      <p>Medidas en centímetros, ancho × alto.</p>
       <div class="grid" id="venta"></div>
     </section>
     <section class="sec">
@@ -188,12 +191,7 @@ body.cat #catalogo{padding-bottom:96px}
   <section class="promo">
     <div class="wrap">
       <h2>¿Te gustó alguna obra?</h2>
-      <p>Escribinos y te contamos todo: envíos y formas de pago. En el carrito el descuento se aplica solo. También hacemos obras a medida, pensadas para tu espacio.</p>
-      <div class="pbox">
-        <div><span class="lbl">Pago en efectivo</span><b>10 % off</b><span>en todas las obras</span></div>
-        <div><span class="lbl">Llevando 2 obras</span><b>30 % off</b><span>en la de menor valor</span></div>
-      </div>
-      <p class="note">Promociones no acumulables. Llevando 2 obras se aplica solo el 30 % off.</p>
+      <p>Escribinos y te contamos todo: envíos y formas de pago. También hacemos obras a medida, pensadas para tu espacio.</p>
       <a class="wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escribinos por WhatsApp →</a>
       <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
     </div>
