@@ -50,11 +50,13 @@ button{font:inherit;color:inherit}
 .hero img{width:110px}
 .hero .lbl{display:block;margin-top:22px;opacity:.8}
 .hero h1{font-size:clamp(36px,8vw,52px);margin-top:26px}
-.hp{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:30px auto 0}
-.hp div{border:1px solid rgba(233,223,208,.45);border-radius:10px;padding:16px 12px}
-.hp b{display:block;font-weight:500;font-size:clamp(26px,7vw,32px);letter-spacing:-.03em;line-height:1}
-.hp span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.85}
-.hero .hn{margin:14px auto 0;font-family:Etiquetas;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+.tick{overflow:hidden;border-bottom:1px solid rgba(81,68,56,.2);background:#efe7db;color:var(--marron)}
+.tick-in{display:flex;width:max-content;animation:tick 40s linear infinite}
+.tick-in>div{display:flex;align-items:center;flex:none}
+.tick span{padding:16px 0;white-space:nowrap;font-family:Etiquetas;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.tick b{font-family:Principal;font-weight:500;font-size:19px;letter-spacing:-.01em;text-transform:none;margin-right:6px}
+.tick i{width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--taupe);flex:none}
+@keyframes tick{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .hero p{margin:16px auto 0;max-width:34ch;opacity:.85}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec{padding:52px 0 8px}
@@ -170,12 +172,10 @@ body.cat #catalogo{padding-bottom:96px}
   <section class="hero">
     <img src="logo_crema.png" alt="VETA">
     <h1>Obras originales,<br>pintadas a mano</h1>
-    <div class="hp">
-      <div><b>30 % off</b><span>llevando 2 obras, en la de menor valor</span></div>
-      <div><b>10 % off</b><span>pagando en efectivo</span></div>
-    </div>
-    <p class="hn">Promociones no acumulables</p>
   </section>
+  <div class="tick" aria-label="Promociones: 30 % off llevando 2 obras, en la de menor valor. 10 % off pagando en efectivo. Promociones no acumulables.">
+    <div class="tick-in" aria-hidden="true"><div><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i></div><div><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i><span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i></div></div>
+  </div>
   <div class="wrap">
     <section class="sec">
       <h2>Disponibles</h2>
