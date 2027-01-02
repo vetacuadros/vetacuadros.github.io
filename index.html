@@ -65,6 +65,21 @@ button{font:inherit;color:inherit}
 .hero img{width:110px}
 .hero .lbl{display:block;margin-top:22px;opacity:.8}
 .hero h1{font-size:clamp(36px,8vw,52px);margin-top:26px}
+.vercat{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 26px;border-radius:999px;background:var(--crema);color:var(--choco);text-decoration:none;font-family:Principal;font-weight:500;font-size:18px}
+.vercat svg{width:20px;height:20px}
+.vercat:focus-visible{outline:3px solid var(--taupe);outline-offset:3px}
+#catalogo .hero{padding-bottom:40px}
+.amb{background:var(--choco);padding:0 0 26px}
+.amb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:620px;margin:0 auto}
+.amb-track::-webkit-scrollbar{display:none}
+.amb-track figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/5;max-height:86vh}
+.amb-track img{width:100%;height:100%;object-fit:cover;display:block}
+.amb-track figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(30,20,14,.6));color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.amb-track figcaption b{font-family:Principal;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.amb-track figcaption a{color:#fff;font-size:14px;white-space:nowrap}
+.amb-dots{display:flex;justify-content:center;gap:9px;margin-top:16px}
+.amb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(233,223,208,.35);cursor:pointer}
+.amb-dots button[aria-current=true]{background:var(--crema)}
 .tick{overflow:hidden;border-bottom:1px solid rgba(81,68,56,.2);background:#efe7db;color:var(--marron)}
 .tick-in{display:flex;width:max-content;animation:tick 40s linear infinite}
 .tick-in>div{display:flex;align-items:center;flex:none}
@@ -81,6 +96,7 @@ button{font:inherit;color:inherit}
 .sec>h2{font-size:clamp(30px,6vw,42px)}
 .sec>p{margin:8px 0 0;max-width:60ch;color:var(--leche)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px;margin-top:28px}
+#disponibles,.card{scroll-margin-top:84px}
 .card{display:flex;flex-direction:column;background:#efe7db;border-radius:6px;overflow:hidden}
 .pic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:24px;background:#e3d8c7}
 .pic img{max-width:100%;max-height:100%;box-shadow:5px 9px 18px rgba(59,42,32,.28);display:block}
@@ -228,10 +244,15 @@ body.cat #catalogo{padding-bottom:96px}
   <section class="hero">
     <img src="logo_crema.png" alt="VETA">
     <h1>Obras originales,<br>pintadas a mano</h1>
+    <a class="vercat" href="#disponibles">Ver catálogo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+  <section class="amb" aria-roledescription="carrusel" aria-label="Obras en ambientes">
+    <div class="amb-track" id="amb"></div>
+    <div class="amb-dots" id="amb-dots"></div>
   </section>
   <div class="tick" data-tick></div>
   <div class="wrap">
-    <section class="sec">
+    <section class="sec" id="disponibles">
       <h2>Disponibles</h2>
       <p>Medidas en centímetros, ancho × alto.</p>
       <div class="grid" id="venta"></div>
@@ -506,6 +527,31 @@ const show = () => {
   render();
   window.scrollTo(0, 0);
 };
+/* carrusel de obras en ambientes: pasa solo cada 4,5 s; se pausa si el usuario lo toca */
+{
+  const AMB = [['reflejos','Reflejos'],['velo','Velo de Oro'],['gigante','Gigante Sereno'],['paseo','Compañía'],['ciudad','Ciudad Gris'],['ensueno','Ensueño'],['almas','Siete Almas']];
+  const tr = $('amb'), dots = $('amb-dots');
+  tr.innerHTML = AMB.map(([f, n], i) => `<figure><img src="ambientes/${f}.jpg" alt="${n} en un living" ${i ? 'loading="lazy"' : ''} width="1200" height="1500"><figcaption><b>${n}</b><a href="#obra-${f}" data-obra="${f}">Ver obra →</a></figcaption></figure>`).join('');
+  dots.innerHTML = AMB.map((o, i) => `<button type="button" aria-label="Foto ${i + 1} de ${AMB.length}"></button>`).join('');
+  const bs = [...dots.children];
+  let cur = 0, timer = null, paused = false;
+  const mark = () => bs.forEach((b, i) => b.setAttribute('aria-current', i === cur));
+  const go = i => { cur = (i + AMB.length) % AMB.length; tr.scrollTo({ left: cur * tr.clientWidth, behavior: 'smooth' }); mark(); };
+  const start = () => { clearInterval(timer); if (!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden && !$('catalogo').hidden) go(cur + 1); }, 4500); };
+  tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) { cur = i; mark(); } }, { passive: true });
+  const stop = () => { paused = true; clearInterval(timer); };
+  tr.addEventListener('pointerdown', stop); tr.addEventListener('touchstart', stop, { passive: true });
+  bs.forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
+  tr.addEventListener('click', e => {
+    const a = e.target.closest('[data-obra]'); if (!a) return; e.preventDefault();
+    const c = document.querySelector(`.card[data-id="${a.dataset.obra}"]`);
+    if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  addEventListener('resize', () => tr.scrollTo({ left: cur * tr.clientWidth }));
+  document.querySelector('.vercat').addEventListener('click', e => { e.preventDefault(); $('disponibles').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  mark(); start();
+}
+
 addEventListener('hashchange', show); show();
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => {
   history.replaceState(null, '', location.pathname + location.search); show();
