@@ -78,6 +78,12 @@ button{font:inherit;color:inherit}
 .tick i{width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--taupe);flex:none}
 .tick.dk{margin-top:56px;background:var(--marron);color:var(--crema);border:0}
 .tick.dk i{background:rgba(233,223,208,.55)}
+.ib{grid-column:1/-1;margin-top:28px;background:var(--choco);color:var(--crema);border-radius:10px;padding:36px 28px 38px;text-align:center}
+.grid .ib{margin-top:0}
+.ib-l{display:block;width:44px;height:2px;margin:0 auto 20px;background:#C9A45C}
+.ib h2{font-size:clamp(28px,6vw,38px);color:var(--crema)}
+.ib p{max-width:520px;margin:14px auto 0;color:rgba(233,223,208,.85);font-size:17px;line-height:1.5}
+.ib a{display:inline-block;margin-top:18px;color:var(--crema);font-size:16px}
 .grid .tick{grid-column:1/-1;margin:0 -20px;border-top:1px solid rgba(81,68,56,.2)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero p{margin:16px auto 0;max-width:34ch;opacity:.85}
@@ -244,6 +250,7 @@ body.cat #catalogo{padding-bottom:96px}
       <h2>Disponibles</h2>
       <p>Medidas en centímetros, ancho × alto.</p>
       <div class="grid" id="venta"></div>
+      <aside class="ib"><i class="ib-l"></i><h2>Materiales de calidad</h2><p>Obras sobre bastidor de madera, con detalles en hoja de oro en algunas de ellas.</p></aside>
     </section>
   </div>
   <div class="tick dk" data-tick></div>
@@ -252,13 +259,13 @@ body.cat #catalogo{padding-bottom:96px}
       <h2>Vendidas</h2>
       <p>Estas obras ya tienen dueño. Podemos pintarte una similar, a la medida de tu espacio.</p>
       <div class="grid" id="vendidas"></div>
+      <aside class="ib"><i class="ib-l"></i><h2>¿No encontrás la que buscás?</h2><p>Creamos obras a pedido, adaptadas al color y al tamaño de tu espacio.</p><a href="#personalizadas">Conocé cómo pedir una obra personalizada →</a></aside>
     </section>
   </div>
   <section class="promo">
     <div class="wrap">
       <h2>¿Te gustó alguna obra?</h2>
-      <p>Escribinos y te contamos todo: envíos y formas de pago. También hacemos obras a medida, pensadas para tu espacio.</p>
-      <p class="more"><a href="#personalizadas">Conocé cómo pedir una obra personalizada →</a></p>
+      <p>Escribinos y te contamos todo: envíos y formas de pago.</p>
       <a class="wa" href="https://wa.me/5491168759040?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Veta%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escribinos por WhatsApp →</a>
       <p class="fine">Precios en pesos argentinos · Sujetos a disponibilidad</p>
     </div>
@@ -395,7 +402,12 @@ document.getElementById('vendidas').innerHTML = obras.filter(o => !o[4]).map(car
 const grp = '<span><b>30 % off</b> llevando 2 obras, en la de menor valor</span><i></i><span><b>10 % off</b> pagando en efectivo</span><i></i><span>Promociones no acumulables</span><i></i>';
 const tickHTML = `<div class="tick-in" aria-hidden="true"><div>${grp.repeat(2)}</div><div>${grp.repeat(2)}</div></div>`;
 const venta = document.getElementById('venta'), mid = venta.children[6];   // después de 6 obras: filas completas con 1, 2 o 3 columnas
-if (mid) { const t = document.createElement('div'); t.className = 'tick'; t.dataset.tick = ''; venta.insertBefore(t, mid); }
+if (mid) {
+  const ib = document.createElement('aside'); ib.className = 'ib';
+  ib.innerHTML = '<i class="ib-l"></i><h2>Cada obra es única</h2><p>Pintamos cada cuadro a mano. No hacemos copias ni impresiones: la obra que elegís es la única que existe.</p>';
+  const t = document.createElement('div'); t.className = 'tick'; t.dataset.tick = '';
+  venta.insertBefore(ib, mid); venta.insertBefore(t, mid);
+}
 document.querySelectorAll('[data-tick]').forEach((t, i) => {
   t.innerHTML = tickHTML;
   if (i) t.setAttribute('aria-hidden', 'true');
