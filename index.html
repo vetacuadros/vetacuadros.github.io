@@ -68,7 +68,7 @@ button{font:inherit;color:inherit}
 #catalogo .hero{padding-bottom:40px}
 .amb{background:var(--choco);padding:0 0 30px}
 .amb-view{overflow:hidden;max-width:620px;margin:0 auto;pointer-events:none;user-select:none}
-.amb-track{display:flex;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.amb-track{display:flex;transition:transform .9s cubic-bezier(.65,0,.35,1)}
 .amb-track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;max-height:86vh;object-fit:cover;display:block}
 .tick{overflow:hidden;border-bottom:1px solid rgba(81,68,56,.2);background:#efe7db;color:var(--marron)}
 .tick-in{display:flex;width:max-content;animation:tick 40s linear infinite}
@@ -515,7 +515,7 @@ const show = () => {
   render();
   window.scrollTo(0, 0);
 };
-/* carrusel de obras en ambientes: se desliza solo cada 4 s, sin controles */
+/* carrusel de obras en ambientes: se desliza solo cada 3,2 s, sin controles */
 {
   const AMB = [['reflejos','Reflejos'],['velo','Velo de Oro'],['gigante','Gigante Sereno'],['paseo','Compañía'],['ciudad','Ciudad Gris'],['ensueno','Ensueño'],['almas','Siete Almas']];
   const tr = $('amb');
@@ -525,7 +525,7 @@ const show = () => {
   const move = anim => { tr.style.transition = anim ? '' : 'none'; tr.style.transform = `translateX(-${cur * 100}%)`; };
   tr.addEventListener('transitionend', () => { if (cur === AMB.length) { cur = 0; move(false); } });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    setInterval(() => { if (!document.hidden && !$('catalogo').hidden) { cur++; move(true); } }, 4000);
+    setInterval(() => { if (!document.hidden && !$('catalogo').hidden) { cur++; move(true); } }, 3200);
 }
 
 addEventListener('hashchange', show); show();
