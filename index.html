@@ -65,21 +65,11 @@ button{font:inherit;color:inherit}
 .hero img{width:110px}
 .hero .lbl{display:block;margin-top:22px;opacity:.8}
 .hero h1{font-size:clamp(36px,8vw,52px);margin-top:26px}
-.vercat{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 26px;border-radius:999px;background:var(--crema);color:var(--choco);text-decoration:none;font-family:Principal;font-weight:500;font-size:18px}
-.vercat svg{width:20px;height:20px}
-.vercat:focus-visible{outline:3px solid var(--taupe);outline-offset:3px}
 #catalogo .hero{padding-bottom:40px}
-.amb{background:var(--choco);padding:0 0 26px}
-.amb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:620px;margin:0 auto}
-.amb-track::-webkit-scrollbar{display:none}
-.amb-track figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/5;max-height:86vh}
-.amb-track img{width:100%;height:100%;object-fit:cover;display:block}
-.amb-track figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(30,20,14,.6));color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.amb-track figcaption b{font-family:Principal;font-weight:500;font-size:22px;letter-spacing:-.01em}
-.amb-track figcaption a{color:#fff;font-size:14px;white-space:nowrap}
-.amb-dots{display:flex;justify-content:center;gap:9px;margin-top:16px}
-.amb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(233,223,208,.35);cursor:pointer}
-.amb-dots button[aria-current=true]{background:var(--crema)}
+.amb{background:var(--choco);padding:0 0 30px}
+.amb-view{overflow:hidden;max-width:620px;margin:0 auto;pointer-events:none;user-select:none}
+.amb-track{display:flex;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.amb-track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;max-height:86vh;object-fit:cover;display:block}
 .tick{overflow:hidden;border-bottom:1px solid rgba(81,68,56,.2);background:#efe7db;color:var(--marron)}
 .tick-in{display:flex;width:max-content;animation:tick 40s linear infinite}
 .tick-in>div{display:flex;align-items:center;flex:none}
@@ -244,11 +234,9 @@ body.cat #catalogo{padding-bottom:96px}
   <section class="hero">
     <img src="logo_crema.png" alt="VETA">
     <h1>Obras originales,<br>pintadas a mano</h1>
-    <a class="vercat" href="#disponibles">Ver catálogo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
   <section class="amb" aria-roledescription="carrusel" aria-label="Obras en ambientes">
-    <div class="amb-track" id="amb"></div>
-    <div class="amb-dots" id="amb-dots"></div>
+    <div class="amb-view"><div class="amb-track" id="amb"></div></div>
   </section>
   <div class="tick" data-tick></div>
   <div class="wrap">
@@ -527,29 +515,17 @@ const show = () => {
   render();
   window.scrollTo(0, 0);
 };
-/* carrusel de obras en ambientes: pasa solo cada 4,5 s; se pausa si el usuario lo toca */
+/* carrusel de obras en ambientes: se desliza solo cada 4 s, sin controles */
 {
   const AMB = [['reflejos','Reflejos'],['velo','Velo de Oro'],['gigante','Gigante Sereno'],['paseo','Compañía'],['ciudad','Ciudad Gris'],['ensueno','Ensueño'],['almas','Siete Almas']];
-  const tr = $('amb'), dots = $('amb-dots');
-  tr.innerHTML = AMB.map(([f, n], i) => `<figure><img src="ambientes/${f}.jpg" alt="${n} en un living" ${i ? 'loading="lazy"' : ''} width="1200" height="1500"><figcaption><b>${n}</b><a href="#obra-${f}" data-obra="${f}">Ver obra →</a></figcaption></figure>`).join('');
-  dots.innerHTML = AMB.map((o, i) => `<button type="button" aria-label="Foto ${i + 1} de ${AMB.length}"></button>`).join('');
-  const bs = [...dots.children];
-  let cur = 0, timer = null, paused = false;
-  const mark = () => bs.forEach((b, i) => b.setAttribute('aria-current', i === cur));
-  const go = i => { cur = (i + AMB.length) % AMB.length; tr.scrollTo({ left: cur * tr.clientWidth, behavior: 'smooth' }); mark(); };
-  const start = () => { clearInterval(timer); if (!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden && !$('catalogo').hidden) go(cur + 1); }, 4500); };
-  tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) { cur = i; mark(); } }, { passive: true });
-  const stop = () => { paused = true; clearInterval(timer); };
-  tr.addEventListener('pointerdown', stop); tr.addEventListener('touchstart', stop, { passive: true });
-  bs.forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
-  tr.addEventListener('click', e => {
-    const a = e.target.closest('[data-obra]'); if (!a) return; e.preventDefault();
-    const c = document.querySelector(`.card[data-id="${a.dataset.obra}"]`);
-    if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  addEventListener('resize', () => tr.scrollTo({ left: cur * tr.clientWidth }));
-  document.querySelector('.vercat').addEventListener('click', e => { e.preventDefault(); $('disponibles').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  mark(); start();
+  const tr = $('amb');
+  const img = ([f, n], i) => `<img src="ambientes/${f}.jpg" alt="${n} en un living" width="1200" height="1500" ${i ? 'loading="lazy"' : ''}>`;
+  tr.innerHTML = AMB.map(img).join('') + img(AMB[0], 1);   // copia de la primera al final para que el giro sea continuo
+  let cur = 0;
+  const move = anim => { tr.style.transition = anim ? '' : 'none'; tr.style.transform = `translateX(-${cur * 100}%)`; };
+  tr.addEventListener('transitionend', () => { if (cur === AMB.length) { cur = 0; move(false); } });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(() => { if (!document.hidden && !$('catalogo').hidden) { cur++; move(true); } }, 4000);
 }
 
 addEventListener('hashchange', show); show();
